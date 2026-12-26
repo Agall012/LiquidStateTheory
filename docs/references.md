@@ -49,9 +49,15 @@ Journal details are given where they are well established. Verify volume and pag
 - J. D. Weeks, D. Chandler and H. C. Andersen, J. Chem. Phys. **54**, 5237 (1971).
 - H. C. Andersen, D. Chandler and J. D. Weeks, the EXP approximation (1972).
 - J. K. Percus, J. Stat. Phys. **15**, 505 (1976) (exact hard-rod functional).
+- R. Evans, Adv. Phys. **28**, 143 (1979) (classical density functional theory).
+- P. Tarazona, Phys. Rev. A **31**, 2672 (1985); W. A. Curtin and N. W. Ashcroft, Phys. Rev. A **32**, 2909 (1985) (weighted density approximations).
+- Y. Rosenfeld, M. Schmidt, H. Löwen and P. Tarazona, Phys. Rev. E **55**, 4245 (1997).
 - P. Tarazona, Phys. Rev. Lett. **84**, 694 (2000).
 - R. Roth, R. Evans, A. Lang and G. Kahl, J. Phys.: Condens. Matter **14**, 12063 (2002).
-- Y.-X. Yu and J. Wu, J. Chem. Phys. **117**, 10156 (2002).
+- Y.-X. Yu and J. Wu, J. Chem. Phys. **117**, 10156 (2002); **116**, 7094 (2002) (association).
+- H. Hansen-Goos and R. Roth, J. Phys.: Condens. Matter **18**, 8413 (2006).
+- Y. Rosenfeld, J. Chem. Phys. **98**, 8126 (1993) (Yukawa-charged hard spheres).
+- R. Roth, J. Phys.: Condens. Matter **22**, 063102 (2010) (review of FMT).
 
 ## Yukawa and ionic MSA
 

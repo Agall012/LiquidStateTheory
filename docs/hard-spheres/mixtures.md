@@ -97,7 +97,7 @@ $$
 \beta\mu_i^{\ex}=-\ln(1-\xi_3)+\frac{3\xi_2}{1-\xi_3}\sigma_i+\Big[\frac{3\xi_1}{1-\xi_3}+\frac{9\xi_2^2}{2(1-\xi_3)^2}\Big]\sigma_i^2+\frac{\pi\beta P}{6}\sigma_i^3 ,
 $$
 
-and the resulting pressure is exactly the PY compressibility $P_c$. The coincidence is not accidental: both theories are exact for the low-order geometry of overlapping spheres. Rosenfeld's fundamental measure theory (1989) builds a density functional whose bulk limit is this SPT/PY result, which is one reason the PY hard-sphere mixture sits at the base of classical DFT.
+and the resulting pressure is exactly the PY compressibility $P_c$. The coincidence is not accidental: both theories are exact for the low-order geometry of overlapping spheres. Rosenfeld's [fundamental measure theory](../fmt/index.html) (1989) builds a density functional whose bulk limit is this SPT/PY result, which is one reason the PY hard-sphere mixture sits at the base of classical DFT.
 
 ## The finite-rank structure
 

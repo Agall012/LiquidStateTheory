@@ -1,6 +1,6 @@
 # Liquid State Theory
 
-A derivation-first development of liquid state theory, from distribution functions and the Ornstein-Zernike equation through the classical closures (HNC, Percus-Yevick, MSA), Baxter's factorization and the hard-sphere solutions, to the Yukawa, ionic and multi-Yukawa mean spherical approximation, with perturbation theory and fundamental measure theory alongside.
+A derivation-first development of liquid state theory, from distribution functions and the Ornstein-Zernike equation through the classical closures (HNC, Percus-Yevick, MSA), Baxter's factorization and the hard-sphere solutions, to the Yukawa, ionic and multi-Yukawa mean spherical approximation, with perturbation theory and a part on fundamental measure theory alongside.
 
 The site follows the layout, palette, typography and math conventions of the group's [thermodynamics site](https://github.com/gallegos-group/thermodynamics): Markdown pages, a shared HTML layout, and MathJax for equations.
 

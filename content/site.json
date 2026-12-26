@@ -50,10 +50,22 @@
     },
     {
       "id": "beyond",
-      "title": "Perturbation and density functionals",
+      "title": "Perturbation theory",
       "pages": [
-        "beyond/perturbation-theory",
-        "beyond/fundamental-measure-theory"
+        "beyond/perturbation-theory"
+      ]
+    },
+    {
+      "id": "fmt",
+      "title": "Fundamental measure theory",
+      "pages": [
+        "fmt/classical-dft",
+        "fmt/geometry",
+        "fmt/rosenfeld-functional",
+        "fmt/bulk-structure",
+        "fmt/inhomogeneous-fluids",
+        "fmt/refinements",
+        "fmt/beyond-hard-spheres"
       ]
     }
   ],
@@ -131,10 +143,35 @@
       "hard-spheres/py-hard-spheres",
       "closures/msa"
     ],
-    "beyond/fundamental-measure-theory": [
+    "fmt/classical-dft": [
       "oz/ornstein-zernike",
-      "hard-spheres/mixtures",
-      "hard-spheres/py-hard-spheres"
+      "foundations/distribution-functions"
+    ],
+    "fmt/geometry": [
+      "fmt/classical-dft",
+      "oz/diagrams"
+    ],
+    "fmt/rosenfeld-functional": [
+      "fmt/geometry",
+      "hard-spheres/mixtures"
+    ],
+    "fmt/bulk-structure": [
+      "fmt/rosenfeld-functional",
+      "hard-spheres/py-hard-spheres",
+      "hard-spheres/mixtures"
+    ],
+    "fmt/inhomogeneous-fluids": [
+      "fmt/rosenfeld-functional",
+      "foundations/thermodynamic-routes"
+    ],
+    "fmt/refinements": [
+      "fmt/rosenfeld-functional",
+      "fmt/inhomogeneous-fluids"
+    ],
+    "fmt/beyond-hard-spheres": [
+      "fmt/refinements",
+      "beyond/perturbation-theory",
+      "closures/msa"
     ]
   },
   "extra": [
