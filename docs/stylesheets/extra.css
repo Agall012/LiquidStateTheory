@@ -1,7 +1,0 @@
-.md-typeset .admonition.links, .md-typeset details.links { border-color: #5c6bc0; }
-.md-typeset .links > .admonition-title, .md-typeset .links > summary { background-color: rgba(92,107,192,.1); }
-.md-typeset .links > .admonition-title::before, .md-typeset .links > summary::before { background-color: #5c6bc0; -webkit-mask-image: var(--md-admonition-icon--abstract); mask-image: var(--md-admonition-icon--abstract); }
-.md-typeset .admonition.result, .md-typeset details.result { border-color: #e65100; }
-.md-typeset .result > .admonition-title, .md-typeset .result > summary { background-color: rgba(230,81,0,.08); }
-.md-typeset .result > .admonition-title::before, .md-typeset .result > summary::before { background-color: #e65100; -webkit-mask-image: var(--md-admonition-icon--success); mask-image: var(--md-admonition-icon--success); }
-.mermaid { text-align: center; }

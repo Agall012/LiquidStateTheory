@@ -1,0 +1,146 @@
+{
+  "title": "Liquid State Theory",
+  "parts": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "pages": [
+        "foundations/distribution-functions",
+        "foundations/thermodynamic-routes",
+        "foundations/structure-factor"
+      ]
+    },
+    {
+      "id": "oz",
+      "title": "Ornstein-Zernike",
+      "pages": [
+        "oz/ornstein-zernike",
+        "oz/diagrams"
+      ]
+    },
+    {
+      "id": "closures",
+      "title": "Closures",
+      "pages": [
+        "closures/overview",
+        "closures/hnc",
+        "closures/percus-yevick",
+        "closures/msa",
+        "closures/consistency"
+      ]
+    },
+    {
+      "id": "hard-spheres",
+      "title": "Hard spheres and Baxter",
+      "pages": [
+        "hard-spheres/baxter-factorization",
+        "hard-spheres/py-hard-spheres",
+        "hard-spheres/mixtures",
+        "hard-spheres/sticky-spheres"
+      ]
+    },
+    {
+      "id": "yukawa",
+      "title": "Yukawa and ionic MSA",
+      "pages": [
+        "yukawa/yukawa-msa",
+        "yukawa/ionic-msa",
+        "yukawa/multi-yukawa"
+      ]
+    },
+    {
+      "id": "beyond",
+      "title": "Perturbation and density functionals",
+      "pages": [
+        "beyond/perturbation-theory",
+        "beyond/fundamental-measure-theory"
+      ]
+    }
+  ],
+  "builds_on": {
+    "foundations/thermodynamic-routes": [
+      "foundations/distribution-functions"
+    ],
+    "foundations/structure-factor": [
+      "foundations/distribution-functions"
+    ],
+    "oz/ornstein-zernike": [
+      "foundations/distribution-functions",
+      "foundations/structure-factor"
+    ],
+    "oz/diagrams": [
+      "foundations/distribution-functions",
+      "oz/ornstein-zernike"
+    ],
+    "closures/overview": [
+      "oz/ornstein-zernike",
+      "oz/diagrams"
+    ],
+    "closures/hnc": [
+      "oz/diagrams",
+      "closures/overview"
+    ],
+    "closures/percus-yevick": [
+      "oz/diagrams",
+      "closures/overview"
+    ],
+    "closures/msa": [
+      "closures/hnc",
+      "closures/percus-yevick"
+    ],
+    "closures/consistency": [
+      "foundations/thermodynamic-routes",
+      "closures/hnc",
+      "closures/percus-yevick",
+      "closures/msa"
+    ],
+    "hard-spheres/baxter-factorization": [
+      "foundations/structure-factor",
+      "oz/ornstein-zernike"
+    ],
+    "hard-spheres/py-hard-spheres": [
+      "closures/percus-yevick",
+      "hard-spheres/baxter-factorization"
+    ],
+    "hard-spheres/mixtures": [
+      "hard-spheres/baxter-factorization",
+      "hard-spheres/py-hard-spheres"
+    ],
+    "hard-spheres/sticky-spheres": [
+      "hard-spheres/baxter-factorization",
+      "hard-spheres/py-hard-spheres"
+    ],
+    "yukawa/yukawa-msa": [
+      "closures/msa",
+      "hard-spheres/baxter-factorization",
+      "hard-spheres/py-hard-spheres"
+    ],
+    "yukawa/ionic-msa": [
+      "closures/msa",
+      "yukawa/yukawa-msa",
+      "hard-spheres/mixtures",
+      "closures/hnc"
+    ],
+    "yukawa/multi-yukawa": [
+      "yukawa/yukawa-msa",
+      "yukawa/ionic-msa",
+      "hard-spheres/mixtures"
+    ],
+    "beyond/perturbation-theory": [
+      "foundations/thermodynamic-routes",
+      "hard-spheres/py-hard-spheres",
+      "closures/msa"
+    ],
+    "beyond/fundamental-measure-theory": [
+      "oz/ornstein-zernike",
+      "hard-spheres/mixtures",
+      "hard-spheres/py-hard-spheres"
+    ]
+  },
+  "extra": [
+    "index",
+    "roadmap",
+    "conventions",
+    "references"
+  ]
+}

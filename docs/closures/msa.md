@@ -1,18 +1,19 @@
-# Mean spherical approximation
-
-!!! links "Builds on / leads to"
-    **Builds on:** [HNC](hnc.md) (linearization), [PY](percus-yevick.md) (hard-core structure).
-    **Leads to:** [hard-core Yukawa MSA](../yukawa/yukawa-msa.md), [ionic MSA](../yukawa/ionic-msa.md), [multi-Yukawa MSA](../yukawa/multi-yukawa.md), [consistency](consistency.md).
-
+<!-- Mean spherical approximation | A hard core plus the asymptotic direct correlation outside: origin, solvability and thermodynamics of the MSA. -->
 ## Closure
 
 For a hard core plus a tail, $\beta u_{ij}=\infty$ for $r<\sigma_{ij}$ and $\beta u_{ij}=\beta u^t_{ij}$ outside, the MSA (Lebowitz and Percus 1966) imposes
 
-!!! result "MSA closure"
-    $$
-    h_{ij}(r)=-1\quad(r<\sigma_{ij}),\qquad c_{ij}(r)=-\beta u^t_{ij}(r)\quad(r>\sigma_{ij}).
-    $$
-    The first condition is exact. The second is the large-$r$ asymptote of the exact $c$, imposed at all $r$ outside the core. Inside the core $c_{ij}$ is unknown and is determined by the OZ equation.
+<div class="result">
+
+**MSA closure.**
+
+$$
+h_{ij}(r)=-1\quad(r<\sigma_{ij}),\qquad c_{ij}(r)=-\beta u^t_{ij}(r)\quad(r>\sigma_{ij}).
+$$
+
+The first condition is exact. The second is the large-$r$ asymptote of the exact $c$, imposed at all $r$ outside the core. Inside the core $c_{ij}$ is unknown and is determined by the OZ equation.
+
+</div>
 
 With $u^t=0$ the MSA is the PY theory of hard spheres. In the multi-Yukawa notes the core DCF is written $c_{ij}=c^{\HS}_{ij}+c^Y_{ij}$, where $c^{\HS}_{ij}$ is the PY hard-sphere DCF at the same state; $c^Y$ is then the Yukawa correction, which is not simply the tail continued into the core.
 
@@ -34,7 +35,7 @@ $$
 \beta\Delta F=\beta\Delta U+\text{(a cubic and quadratic function of the scaling parameters }\Gamma),
 $$
 
-for example $\beta\Delta F/V=\beta\Delta U/V+\Gamma^3/3\pi$ for the [primitive model](../yukawa/ionic-msa.md). Blum and Rosenfeld (1991) showed that the MSA free energy is the extremum of a simple functional of $\Gamma$; differentiating that functional at fixed $\Gamma$ gives the chemical potentials and pressure without differentiating the solution.
+for example $\beta\Delta F/V=\beta\Delta U/V+\Gamma^3/3\pi$ for the [primitive model](../yukawa/ionic-msa.html). Blum and Rosenfeld (1991) showed that the MSA free energy is the extremum of a simple functional of $\Gamma$; differentiating that functional at fixed $\Gamma$ gives the chemical potentials and pressure without differentiating the solution.
 
 The virial and compressibility routes give different results from the energy route. The compressibility route uses $\tilde c(0)$, which includes the core part of $c$ where the MSA is least accurate.
 
@@ -42,4 +43,4 @@ The virial and compressibility routes give different results from the energy rou
 
 - Outside the core, $c=-\beta u$ is exact only asymptotically. Near contact for strong coupling, the MSA $g(r)$ can become negative (for example between like-charged ions at low temperature).
 - Strong attraction near the critical region: the MSA, like other closures, has a no-solution region and branch points; the physical solution is the branch continuously connected to zero coupling.
-- Thermodynamic inconsistency between routes, which the [generalized MSA and SCOZA](consistency.md#closures-that-enforce-consistency) address.
+- Thermodynamic inconsistency between routes, which the [generalized MSA and SCOZA](consistency.html#closures-that-enforce-consistency) address.

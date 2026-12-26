@@ -1,5 +1,4 @@
-# References
-
+<!-- References | The papers and books behind each part of the notes. -->
 Journal details are given where they are well established. Verify volume and page numbers against the original before citing in a paper.
 
 ## Books and reviews
@@ -42,6 +41,17 @@ Journal details are given where they are well established. Verify volume and pag
 - G. A. Mansoori, N. F. Carnahan, K. E. Starling and T. W. Leland, J. Chem. Phys. **54**, 1523 (1971).
 - L. Verlet and J.-J. Weis, Phys. Rev. A **5**, 939 (1972).
 - Y. Rosenfeld, Phys. Rev. Lett. **63**, 980 (1989).
+
+## Perturbation theory and density functionals
+
+- R. W. Zwanzig, J. Chem. Phys. **22**, 1420 (1954).
+- J. A. Barker and D. Henderson, J. Chem. Phys. **47**, 2856 and 4714 (1967).
+- J. D. Weeks, D. Chandler and H. C. Andersen, J. Chem. Phys. **54**, 5237 (1971).
+- H. C. Andersen, D. Chandler and J. D. Weeks, the EXP approximation (1972).
+- J. K. Percus, J. Stat. Phys. **15**, 505 (1976) (exact hard-rod functional).
+- P. Tarazona, Phys. Rev. Lett. **84**, 694 (2000).
+- R. Roth, R. Evans, A. Lang and G. Kahl, J. Phys.: Condens. Matter **14**, 12063 (2002).
+- Y.-X. Yu and J. Wu, J. Chem. Phys. **117**, 10156 (2002).
 
 ## Yukawa and ionic MSA
 
