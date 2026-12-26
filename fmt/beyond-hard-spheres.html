@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FMT beyond hard spheres | Liquid State Theory</title>
+  <meta name="description" content="Adding attractions, chain connectivity, association and electrostatics to a fundamental measure reference.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html" aria-current="page">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Fundamental measure theory</div>
+        <h1>FMT beyond hard spheres</h1>
+        <p>Adding attractions, chain connectivity, association and electrostatics to a fundamental measure reference.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#the-general-structure">The general structure</a></li><li class="h2"><a href="#attractions">Attractions</a></li><li class="h2"><a href="#chains-and-association">Chains and association</a></li><li class="h2"><a href="#electrostatics">Electrostatics</a></li><li class="h2"><a href="#where-this-leads">Where this leads</a></li></ul></nav><article class="prose"><p>Most applications use FMT as the hard-sphere part of a larger functional. The other parts are taken from the theories developed earlier in these notes.</p>
+<h2 id="the-general-structure">The general structure</h2>
+<div class="math block">
+$$\beta\mathcal F_{\ex}=\beta\mathcal F_{\HS}^{\rm FMT}+\beta\mathcal F_{\rm att}+\beta\mathcal F_{\rm chain}+\beta\mathcal F_{\rm assoc}+\beta\mathcal F_{\rm el}+\dots$$
+</div>
+<p>Each term is chosen so that its bulk limit is a good bulk theory. The hard-sphere term supplies the packing structure; the rest is added on top.</p>
+<h2 id="attractions">Attractions</h2>
+<p><strong>Mean field.</strong> The simplest choice is</p>
+<div class="math block">
+$$\beta\mathcal F_{\rm att}=\frac12\sum_{ij}\iint\rho_i(\mathbf r)\rho_j(\mathbf r&#x27;)\,\beta u^{\rm att}_{ij}(|\mathbf r-\mathbf r&#x27;|)\,\dd\mathbf r\,\dd\mathbf r&#x27; ,$$
+</div>
+<p>the inhomogeneous form of the van der Waals term of <a href="../beyond/perturbation-theory.html#the-high-temperature-expansion">perturbation theory</a>. It gives qualitatively correct wetting and capillary condensation.</p>
+<p><strong>Bulk-correlation expansions.</strong> A better choice expands the excess free energy beyond hard spheres to second order around the bulk fluid,</p>
+<div class="math block">
+$$\beta\mathcal F_{\rm corr}\approx-\frac12\sum_{ij}\iint\Delta c_{ij}(|\mathbf r-\mathbf r&#x27;|)\,\Delta\rho_i(\mathbf r)\,\Delta\rho_j(\mathbf r&#x27;)\,\dd\mathbf r\,\dd\mathbf r&#x27; ,$$
+</div>
+<p>where <span class="math inline">$\Delta c_{ij}=c_{ij}-c^{\HS}_{ij}$</span> is the part of the bulk DCF not already in the hard-sphere functional and <span class="math inline">$\Delta\rho_i=\rho_i-\rho_i^b$</span>. This is where the integral-equation theories enter: the <a href="../closures/msa.html">MSA</a> supplies <span class="math inline">$\Delta c_{ij}$</span> in closed form for <a href="../yukawa/yukawa-msa.html">Yukawa</a> and <a href="../yukawa/ionic-msa.html">Coulomb</a> tails.</p>
+<h2 id="chains-and-association">Chains and association</h2>
+<p>Wertheim's thermodynamic perturbation theory treats association and chain connectivity through the fraction of unbonded sites. Yu and Wu (2002) wrote it as a functional of the FMT weighted densities, replacing the bulk contact value <span class="math inline">$g^{\HS}(\sigma)$</span> by the same expression evaluated with local <span class="math inline">$n_\alpha$</span>. This gives the inhomogeneous version of SAFT, used for polymers and associating fluids at interfaces.</p>
+<h2 id="electrostatics">Electrostatics</h2>
+<p>For charged hard spheres the functional usually has three parts: the FMT hard-sphere term, the mean-field Coulomb (Poisson) term, and a correction for ionic correlations. Rosenfeld (1993) built an early version for Yukawa-charged hard spheres using the bulk MSA direct correlation functions. Later functionals expand around a reference bulk fluid with the MSA <span class="math inline">$\Delta c_{ij}$</span>, or use MSA-based weighted densities. In all of them, the analytic MSA of the <a href="../yukawa/index.html">Yukawa part</a> is what makes the correlation term explicit.</p>
+<h2 id="where-this-leads">Where this leads</h2>
+<p>The pages on <a href="../hard-spheres/index.html">hard spheres</a> and the <a href="../yukawa/index.html">MSA</a> give the bulk inputs; this part gives the inhomogeneous framework that uses them.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../fmt/refinements.html">Previous · Refinements of FMT</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../fmt/refinements.html">Refinements of FMT</a></li><li><a href="../beyond/perturbation-theory.html">Perturbation theory</a></li><li><a href="../closures/msa.html">Mean spherical approximation</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

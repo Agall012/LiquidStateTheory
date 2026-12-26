@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Yukawa MSA for mixtures | Liquid State Theory</title>
+  <meta name="description" content="Mixtures with several factorized Yukawa tails: the Baxter ansatz, the classical solutions and the path ahead.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html" aria-current="page">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Yukawa and ionic MSA</div>
+        <h1>Multi-Yukawa MSA for mixtures</h1>
+        <p>Mixtures with several factorized Yukawa tails: the Baxter ansatz, the classical solutions and the path ahead.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#model">Model</a></li><li class="h2"><a href="#history">History</a></li><li class="h2"><a href="#the-ansatz-for-mixtures">The ansatz for mixtures</a></li><li class="h2"><a href="#what-the-reduction-gives">What the reduction gives</a></li><li class="h2"><a href="#toward-the-baxter-first-formulation">Toward the Baxter-first formulation</a></li></ul></nav><article class="prose"><h2 id="model">Model</h2>
+<p><span class="math inline">$N$</span> species of additive hard spheres with <span class="math inline">$M$</span> Yukawa modes:</p>
+<div class="math block">
+$$\beta u_{ij}(r)=-\sum_{n=1}^MK_n\,d_i^{(n)}d_j^{(n)}\,\frac{e^{-z_nr}}{r}=-\sum_{n=1}^MK_n\,\delta_i^{(n)}\delta_j^{(n)}\,\frac{e^{-z_n(r-\sigma_{ij})}}{r},\qquad r\ge\sigma_{ij}.$$
+</div>
+<p>The essential restriction is that each mode is <strong>factorized</strong>: its species dependence is a product <span class="math inline">$d_i^{(n)}d_j^{(n)}$</span>. A general symmetric strength matrix at a given range can be written as a sum of signed rank-one terms, so this is not a loss of generality once repeated ranges are allowed; it only increases <span class="math inline">$M$</span>.</p>
+<p>The MSA conditions are <span class="math inline">$h_{ij}=-1$</span> for <span class="math inline">$r&lt;\sigma_{ij}$</span> and <span class="math inline">$c_{ij}=-\beta u_{ij}$</span> for <span class="math inline">$r&gt;\sigma_{ij}$</span>.</p>
+<h2 id="history">History</h2>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Problem solved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waisman and Lebowitz (1970, 1972)</td>
+<td>Restricted primitive model</td>
+</tr>
+<tr>
+<td>Waisman (1973)</td>
+<td>One-component hard-core Yukawa</td>
+</tr>
+<tr>
+<td>Blum (1975)</td>
+<td>General primitive model, scaling parameter <span class="math inline">$\Gamma$</span></td>
+</tr>
+<tr>
+<td>Høye and Blum (1977)</td>
+<td>Several Yukawa terms, one component</td>
+</tr>
+<tr>
+<td>Høye and Stell (1977)</td>
+<td>Closed-form energy-route thermodynamics</td>
+</tr>
+<tr>
+<td>Blum and Høye (1978)</td>
+<td>Mixtures with factorized Yukawa interactions</td>
+</tr>
+<tr>
+<td>Blum (1980)</td>
+<td>Hard ions plus Yukawa interactions in mixtures</td>
+</tr>
+<tr>
+<td>Blum and Rosenfeld (1991)</td>
+<td>Variational form of MSA thermodynamics</td>
+</tr>
+</tbody>
+</table>
+<p>The common thread is Baxter's factorization with exponential tails, followed by an algebraic reduction to scaling parameters. For one mode that is a scalar <span class="math inline">$\Gamma$</span>; for <span class="math inline">$M$</span> factorized modes it is an <span class="math inline">$M\times M$</span> matrix <span class="math inline">$\Gamma_{nm}$</span>.</p>
+<h2 id="the-ansatz-for-mixtures">The ansatz for mixtures</h2>
+<p>Generalizing the <a href="yukawa-msa.html#the-baxter-ansatz">one-component derivation</a> to the oriented mixture factor, with the lower-support coordinate <span class="math inline">$x=t+s_i-s_j$</span>:</p>
+<p><strong>Exterior</strong> (<span class="math inline">$x&gt;\sigma_i$</span>): a Yukawa tail in every mode, with the same inverse ranges as the potential,</p>
+<div class="math block">
+$$q^B_{ij}(t)=\sum_na_j^{(n)}\,\delta_i^{(n)}\,e^{-z_n(x-\sigma_i)} .$$
+</div>
+<p><strong>Core</strong> (<span class="math inline">$0\le x\le\sigma_i$</span>): the backward part of the second Baxter equation uses only the exterior factor, so the core derivative is the <a href="../hard-spheres/mixtures.html#the-core-forces-a-quadratic">hard-sphere linear function</a> plus one exponential per mode,</p>
+<div class="math block">
+$$q^{B\prime}_{ij}(t)=P_j\,(x-s_i)+C_j+\sum_na_j^{(n)}W_i^{(n)}e^{-z_nx},
+\qquad
+W_i^{(n)}=-2\pi\sum_k\rho_k\delta_k^{(n)}\int_{\sigma_{ik}}^\infty r\,e^{-z_n(r-\sigma_{ik})}g_{ik}(r)\,\dd r .$$
+</div>
+<p><span class="math inline">$W_i^{(n)}$</span> is the species-resolved version of the one-component <span class="math inline">$w$</span>: the Laplace moment of <span class="math inline">$g$</span> around species <span class="math inline">$i$</span>, weighted by the mode-<span class="math inline">$n$</span> amplitudes. It is the mode-<span class="math inline">$n$</span> potential felt by a molecule of species <span class="math inline">$i$</span>, and its density-weighted contraction with <span class="math inline">$q$</span>-amplitudes is the internal energy.</p>
+<p><strong>Exterior matching</strong> (first Baxter equation for <span class="math inline">$r&gt;\sigma_{ij}$</span>) gives, mode by mode,</p>
+<div class="math block">
+$$a_i^{(n)}=\frac{2\pi K_n}{z_n}\,\delta_i^{(n)}+\sum_j\rho_j\,e^{z_n(s_j-s_i)}\,\hat q^B_{ij}(z_n)\,a_j^{(n)} .$$
+</div>
+<p>Counting naively, the unknowns are <span class="math inline">$NM$</span> amplitudes <span class="math inline">$a_i^{(n)}$</span>, <span class="math inline">$NM$</span> potentials <span class="math inline">$W_i^{(n)}$</span> and the <span class="math inline">$2N$</span> polynomial coefficients <span class="math inline">$P_j,C_j$</span>, coupled nonlinearly through the Laplace transforms. The classical solutions show that this collapses: the polynomial coefficients are fixed by moments, the exterior amplitudes are reconstructed linearly, and the nonlinearity concentrates in a small matrix of scaling parameters, the multi-mode generalization of the primitive-model <span class="math inline">$\Gamma$</span>.</p>
+<h2 id="what-the-reduction-gives">What the reduction gives</h2>
+<p>In the scalar and Coulomb cases the reduced results are on the previous pages:</p>
+<ul>
+<li>one mode, one component: <a href="yukawa-msa.html#step-3-a-causal-equation-and-its-laplace-transform">four algebraic equations</a>, contact value and energy from <span class="math inline">$w$</span>;</li>
+<li>Coulomb, any number of species: <a href="ionic-msa.html#general-primitive-model">Blum's <span class="math inline">$\Gamma$</span>, <span class="math inline">$P_n$</span> and screened charges</a>, with contact values <span class="math inline">$g_{ij}^c=g_{ij}^{\HS,c}-\ell_BX_iX_j/\sigma_{ij}$</span>.</li>
+</ul>
+<p>For <span class="math inline">$M$</span> factorized modes the same pattern is expected, with screened amplitudes for each species and mode playing the role of the screened charges, and with the hard-sphere factor's <a href="../hard-spheres/mixtures.html#the-finite-rank-structure">separable structure</a> extended by the Yukawa modes. Working this out directly from the Baxter equations is the subject of the next section.</p>
+<h2 id="toward-the-baxter-first-formulation">Toward the Baxter-first formulation</h2>
+<p>The research notes this project builds toward derive the multi-Yukawa reduction directly from the two oriented Baxter equations of this page, rather than from an ansatz for the energy. That material will be connected here.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../yukawa/ionic-msa.html">Previous · Ionic MSA and the primitive model</a><a rel="next" href="../beyond/index.html">Next · Perturbation theory</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../yukawa/yukawa-msa.html">Hard-core Yukawa fluid</a></li><li><a href="../yukawa/ionic-msa.html">Ionic MSA and the primitive model</a></li><li><a href="../hard-spheres/mixtures.html">Hard-sphere mixtures</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Ornstein-Zernike equation | Liquid State Theory</title>
+  <meta name="description" content="Chain sums, Fourier and matrix forms, the density-functional derivation, and the original problem of critical opalescence.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html" aria-current="page">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Ornstein-Zernike</div>
+        <h1>The Ornstein-Zernike equation</h1>
+        <p>Chain sums, Fourier and matrix forms, the density-functional derivation, and the original problem of critical opalescence.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#definition">Definition</a></li><li class="h2"><a href="#fourier-and-matrix-forms">Fourier and matrix forms</a></li><li class="h2"><a href="#density-functional-derivation">Density-functional derivation</a></li><li class="h2"><a href="#asymptotics-and-the-original-problem">Asymptotics and the original problem</a></li></ul></nav><article class="prose"><h2 id="definition">Definition</h2>
+<p>Ornstein and Zernike (1914) proposed that the correlation between particles 1 and 2 is the sum of a <strong>direct</strong> part <span class="math inline">$c(r_{12})$</span> and an <strong>indirect</strong> part propagated through a third particle, which is itself correlated with 2:</p>
+<div class="result">
+<p><strong>OZ equation.</strong></p>
+<div class="math block">
+$$h(r_{12})=c(r_{12})+\rho\int c(r_{13})\,h(r_{32})\,\dd\mathbf r_3 .$$
+</div>
+<p>For a mixture:</p>
+<div class="math block">
+$$h_{ij}(r)=c_{ij}(r)+\sum_k\rho_k\int c_{ik}(|\mathbf r-\mathbf r&#x27;|)\,h_{kj}(r&#x27;)\,\dd\mathbf r&#x27; .$$
+</div>
+</div>
+<p>Iterating the equation gives the <strong>chain sum</strong></p>
+<div class="math block">
+$$h=c+\rho\,c\ast c+\rho^2\,c\ast c\ast c+\cdots,$$
+</div>
+<p>so <span class="math inline">$h$</span> is the sum of all chains of direct correlations. The indirect function <span class="math inline">$\gamma=h-c=\rho\,c\ast h$</span> is the sum of chains with at least two links.</p>
+<h2 id="fourier-and-matrix-forms">Fourier and matrix forms</h2>
+<p>The convolution theorem turns OZ into algebra:</p>
+<div class="math block">
+$$\tilde h(k)=\frac{\tilde c(k)}{1-\rho\tilde c(k)},\qquad S(k)=1+\rho\tilde h(k)=\frac{1}{1-\rho\tilde c(k)} .$$
+</div>
+<p>For mixtures, with <span class="math inline">$\tilde H_{ij}=\sqrt{\rho_i\rho_j}\tilde h_{ij}$</span> and <span class="math inline">$\tilde C_{ij}=\sqrt{\rho_i\rho_j}\tilde c_{ij}$</span>,</p>
+<div class="math block">
+$$(I+\tilde H)(I-\tilde C)=I,\qquad \mathcal S=(I-\tilde C)^{-1}.$$
+</div>
+<p>The symmetrized form keeps both matrices symmetric. All closures are solved in this form numerically, alternating between Fourier space (OZ) and real space (closure).</p>
+<h2 id="density-functional-derivation">Density-functional derivation</h2>
+<p>The OZ equation is most transparent as the statement that two functional derivatives are inverse to each other. This is the form that connects liquid state theory to classical density functional theory.</p>
+<p>Write the intrinsic Helmholtz free energy as ideal plus excess, <span class="math inline">$\mathcal F[\rho]=k_BT\int\rho(\ln\Lambda^3\rho-1)\,\dd\mathbf r+\mathcal F_{\ex}[\rho]$</span>, and define the direct correlation functions as derivatives of the excess part:</p>
+<div class="math block">
+$$c^{(1)}(\mathbf r;[\rho])=-\frac{\delta\beta\mathcal F_{\ex}}{\delta\rho(\mathbf r)},\qquad
+c^{(2)}(\mathbf r_1,\mathbf r_2;[\rho])=\frac{\delta c^{(1)}(\mathbf r_1)}{\delta\rho(\mathbf r_2)}=-\frac{\delta^2\beta\mathcal F_{\ex}}{\delta\rho(\mathbf r_1)\delta\rho(\mathbf r_2)} .$$
+</div>
+<p>The Euler-Lagrange equation of the grand potential is</p>
+<div class="math block">
+$$\psi(\mathbf r)\equiv\beta\mu-\beta\phi(\mathbf r)=\ln\Lambda^3\rho(\mathbf r)-c^{(1)}(\mathbf r;[\rho]).$$
+</div>
+<div class="result">
+<p><strong>OZ as inverse response.</strong></p>
+<div class="math block">
+$$\frac{\delta\psi(\mathbf r_1)}{\delta\rho(\mathbf r_2)}=\frac{\delta(\mathbf r_1-\mathbf r_2)}{\rho(\mathbf r_1)}-c^{(2)}(\mathbf r_1,\mathbf r_2),
+\qquad
+\frac{\delta\rho(\mathbf r_1)}{\delta\psi(\mathbf r_2)}=\rho(\mathbf r_1)\delta(\mathbf r_1-\mathbf r_2)+\rho(\mathbf r_1)\rho(\mathbf r_2)h(\mathbf r_1,\mathbf r_2).$$
+</div>
+<p>These two kernels are inverse operators. Writing out <span class="math inline">$\int\frac{\delta\rho(1)}{\delta\psi(3)}\frac{\delta\psi(3)}{\delta\rho(2)}\dd3=\delta(1-2)$</span> gives the inhomogeneous OZ equation</p>
+<div class="math block">
+$$h(1,2)=c^{(2)}(1,2)+\int c^{(2)}(1,3)\,\rho(3)\,h(3,2)\,\dd 3 ,$$
+</div>
+<p>which reduces to the homogeneous form for uniform <span class="math inline">$\rho$</span>.</p>
+</div>
+<details>
+<summary>Derivation</summary>
+<p>The first kernel is the derivative of the Euler-Lagrange equation. The second is the <a href="../foundations/distribution-functions.html#functional-generation">grand canonical response</a> written with <span class="math inline">$\rho^{(2)}=\rho\rho(1+h)$</span>. Their product is</p>
+<div class="math block">
+$$\int\big[\rho_1\delta_{13}+\rho_1\rho_3h_{13}\big]\Big[\frac{\delta_{32}}{\rho_3}-c_{32}\Big]\dd3
+=\delta_{12}-\rho_1c_{12}+\rho_1h_{12}-\rho_1\int h_{13}\rho_3c_{32}\,\dd3 .$$
+</div>
+<p>Setting this equal to <span class="math inline">$\delta_{12}$</span> and dividing by <span class="math inline">$\rho_1$</span> gives <span class="math inline">$h_{12}=c_{12}+\int h_{13}\rho_3c_{32}\dd3$</span>, which is the OZ equation (the two orderings are equivalent by symmetry of <span class="math inline">$h$</span> and <span class="math inline">$c$</span>).</p>
+</details>
+<p>Two consequences used later:</p>
+<ul>
+<li><strong>Closures as approximate functionals.</strong> Any approximate <span class="math inline">$\mathcal F_{\ex}$</span> generates a <span class="math inline">$c^{(2)}$</span> and hence, through OZ, a structure. Conversely the <a href="../closures/overview.html#closures-from-functional-expansions">functional-expansion derivations</a> of HNC and PY treat one particle of the fluid as the source of an external field.</li>
+<li><strong>Compressibility.</strong> At <span class="math inline">$k=0$</span> the inverse-response statement is <span class="math inline">$\partial\beta\mu/\partial\rho=1/\rho-\tilde c(0)$</span>, the <a href="../foundations/thermodynamic-routes.html#compressibility-route">compressibility route</a>.</li>
+</ul>
+<h2 id="asymptotics-and-the-original-problem">Asymptotics and the original problem</h2>
+<p>Ornstein and Zernike introduced <span class="math inline">$c$</span> to explain critical opalescence. Assume <span class="math inline">$c(r)$</span> is short ranged even where <span class="math inline">$h$</span> is long ranged. Expanding <span class="math inline">$\tilde c(k)=\tilde c(0)-\frac{k^2}{6}4\pi\int r^4c\,\dd r+\dots$</span>,</p>
+<div class="math block">
+$$S(k)\simeq\frac{S(0)}{1+\xi^2k^2},\qquad \xi^2=\frac{2\pi\rho}{3}\,S(0)\int_0^\infty r^4c(r)\,\dd r,$$
+</div>
+<p>whose inverse transform is <span class="math inline">$h(r)\simeq\frac{S(0)}{4\pi\rho\,\xi^2}\frac{e^{-r/\xi}}{r}$</span>. As the critical point is approached <span class="math inline">$S(0)\to\infty$</span>, <span class="math inline">$\xi\to\infty$</span>, and <span class="math inline">$h$</span> becomes long ranged even though <span class="math inline">$c$</span> stays short ranged.</p>
+<p>More generally, away from the critical point, <span class="math inline">$c(r)\to-\beta u(r)$</span> as <span class="math inline">$r\to\infty$</span>. The decay of <span class="math inline">$h$</span> is set by the complex zeros of <span class="math inline">$1-\rho\tilde c(k)$</span> in the upper half plane: the pole nearest the real axis gives either monotonic or damped oscillatory decay, and the crossover between the two is the Fisher-Widom line. The same zeros reappear in the <a href="../hard-spheres/baxter-factorization.html">Baxter factorization</a> as the condition that <span class="math inline">$\hat Q(k)$</span> has no zeros in the upper half plane.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../oz/index.html">Previous · Ornstein-Zernike</a><a rel="next" href="../oz/diagrams.html">Next · Diagrammatic foundations</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../foundations/distribution-functions.html">Distribution functions</a></li><li><a href="../foundations/structure-factor.html">Structure factor and transforms</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../oz/diagrams.html">Diagrammatic foundations</a></li><li><a href="../closures/overview.html">Closures and the bridge function</a></li><li><a href="../hard-spheres/baxter-factorization.html">Baxter factorization</a></li><li><a href="../fmt/classical-dft.html">Classical density functional theory</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

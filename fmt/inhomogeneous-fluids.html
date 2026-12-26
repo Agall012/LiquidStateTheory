@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluids at walls and in pores | Liquid State Theory</title>
+  <meta name="description" content="The FMT Euler-Lagrange equation, its planar form, and the exact contact sum rule that it satisfies at a hard wall.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html" aria-current="page">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Fundamental measure theory</div>
+        <h1>Fluids at walls and in pores</h1>
+        <p>The FMT Euler-Lagrange equation, its planar form, and the exact contact sum rule that it satisfies at a hard wall.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#the-euler-lagrange-equation">The Euler-Lagrange equation</a></li><li class="h2"><a href="#planar-geometry">Planar geometry</a></li><li class="h2"><a href="#the-contact-theorem-at-a-hard-wall">The contact theorem at a hard wall</a></li><li class="h2"><a href="#other-geometries">Other geometries</a></li></ul></nav><article class="prose"><p>FMT was built to describe hard spheres where the density varies on the scale of one diameter: at walls, in pores and around solutes. This page sets up the equations; no numerical solutions are shown.</p>
+<h2 id="the-euler-lagrange-equation">The Euler-Lagrange equation</h2>
+<p>Differentiating <span class="math inline">$\beta\mathcal F_{\ex}=\int\Phi\,\dd\mathbf r$</span> with respect to <span class="math inline">$\rho_i$</span> gives the one-body direct correlation function as a sum of convolutions:</p>
+<div class="result">
+<p><strong>FMT one-body direct correlation function.</strong></p>
+<div class="math block">
+$$c^{(1)}_i(\mathbf r)=-\sum_\alpha\int\frac{\partial\Phi}{\partial n_\alpha}(\mathbf r&#x27;)\,w^{(\alpha)}_i(\mathbf r&#x27;-\mathbf r)\,\dd\mathbf r&#x27; ,$$
+</div>
+<p>and the density satisfies <span class="math inline">$\rho_i(\mathbf r)=\rho_i^b\exp\big[-\beta\phi_i(\mathbf r)+c^{(1)}_i(\mathbf r)-c^{(1)}_{i,b}\big]$</span>.</p>
+</div>
+<p>Note the argument <span class="math inline">$\mathbf r&#x27;-\mathbf r$</span>: the weighted densities use <span class="math inline">$w(\mathbf r-\mathbf r&#x27;)$</span>, so this is a correlation rather than a convolution. For the scalar weights the two are the same; for the odd vector weights it changes the sign. In practice the equation is solved by Picard iteration with mixing (or Anderson acceleration), each step being a set of fast Fourier transforms.</p>
+<h2 id="planar-geometry">Planar geometry</h2>
+<p>When <span class="math inline">$\rho_i$</span> depends only on <span class="math inline">$z$</span>, integrating the weights over the plane reduces them to functions of <span class="math inline">$z-z&#x27;$</span> on <span class="math inline">$|z-z&#x27;|&lt;R_i$</span>:</p>
+<div class="math block">
+$$n_3(z)=\pi\sum_i\int_{z-R_i}^{z+R_i}\rho_i(z&#x27;)\big[R_i^2-(z-z&#x27;)^2\big]\dd z&#x27;,\qquad
+n_2(z)=2\pi\sum_iR_i\int_{z-R_i}^{z+R_i}\rho_i(z&#x27;)\,\dd z&#x27;,$$
+</div>
+<div class="math block">
+$$n_{V2,z}(z)=2\pi\sum_i\int_{z-R_i}^{z+R_i}\rho_i(z&#x27;)\,(z-z&#x27;)\,\dd z&#x27;,$$
+</div>
+<p>with <span class="math inline">$n_1,n_0,n_{V1}$</span> obtained by the same factors <span class="math inline">$1/4\pi R_i$</span> and <span class="math inline">$1/4\pi R_i^2$</span> inside the sum. Only the <span class="math inline">$z$</span> component of the vector densities survives.</p>
+<details>
+<summary>Derivation of the planar weights</summary>
+<p>A sphere centred at height <span class="math inline">$z&#x27;$</span> cuts the plane at height <span class="math inline">$z$</span> in a disc of radius <span class="math inline">$s=\sqrt{R^2-(z-z&#x27;)^2}$</span>; integrating <span class="math inline">$\Theta(R-r)$</span> over the plane gives its area <span class="math inline">$\pi[R^2-(z-z&#x27;)^2]$</span>. For the surface weight, <span class="math inline">$\int\delta(R-r)\,\dd^2x=\int_0^\infty\delta\big(R-\sqrt{s^2+\Delta z^2}\big)2\pi s\,\dd s=2\pi R$</span>, using <span class="math inline">$s\,\dd s=r\,\dd r$</span>. The vector weight carries the extra factor <span class="math inline">$\Delta z/r=\Delta z/R$</span> on the shell, giving <span class="math inline">$2\pi\Delta z$</span>.</p>
+</details>
+<h2 id="the-contact-theorem-at-a-hard-wall">The contact theorem at a hard wall</h2>
+<p>A hard wall excludes the centres of species <span class="math inline">$i$</span> from <span class="math inline">$z&lt;R_i$</span>. Exact statistical mechanics gives the contact theorem <span class="math inline">$\beta P=\sum_i\rho_i(R_i^+)$</span>: the bulk pressure equals the total density at contact. FMT satisfies this exactly, with the pressure of its own bulk equation of state.</p>
+<details>
+<summary>Derivation</summary>
+<p>Move the wall into the fluid by <span class="math inline">$\delta$</span>, so that <span class="math inline">$\phi_i(z)\to\phi_i(z-\delta)$</span>. At the minimum of <span class="math inline">$\Omega$</span> only the explicit dependence on <span class="math inline">$\phi$</span> contributes:</p>
+<div class="math block">
+$$\frac{1}{A}\frac{\dd\Omega}{\dd\delta}=-\sum_i\int\rho_i(z)\,\phi_i&#x27;(z)\,\dd z .$$
+</div>
+<p>For a semi-infinite system <span class="math inline">$\Omega=-PV+\gamma A$</span>, and moving the wall reduces the volume by <span class="math inline">$A\,\delta$</span>, so the left side is <span class="math inline">$P$</span>, where <span class="math inline">$P$</span> is the bulk pressure that the same functional gives. For a hard wall, <span class="math inline">$\rho_ie^{\beta\phi_i}$</span> is continuous and <span class="math inline">$e^{-\beta\phi_i}=\Theta(z-R_i)$</span>, so <span class="math inline">$-\beta\rho_i\phi_i&#x27;=\rho_ie^{\beta\phi_i}\,\delta(z-R_i)$</span> and the integral is <span class="math inline">$\rho_i(R_i^+)$</span>. The argument uses only the variational principle and translational invariance of <span class="math inline">$\mathcal F$</span>, so it holds for any approximate functional, with its own pressure.</p>
+</details>
+<p>With the Rosenfeld functional the contact density is therefore the PY compressibility pressure; with the <a href="refinements.html#the-white-bear-functionals">White Bear functional</a> it is the more accurate BMCSL pressure. This is one reason the White Bear version is preferred at walls.</p>
+<h2 id="other-geometries">Other geometries</h2>
+<ul>
+<li><strong>Spherical solutes and the test-particle route.</strong> With radial symmetry the weights reduce to one-dimensional integrals in <span class="math inline">$r$</span>, and the test-particle density around a fixed sphere gives <span class="math inline">$g(r)$</span>, as described on the <a href="bulk-structure.html#the-test-particle-route">bulk-structure page</a>.</li>
+<li><strong>Slit pores and confinement.</strong> Two walls give oscillatory solvation forces and capillary effects; in narrow pores the functional is probed close to its quasi-two-dimensional and quasi-one-dimensional limits, which is where the <a href="refinements.html">refinements</a> matter.</li>
+<li><strong>Mixtures at walls.</strong> The same weights handle any size ratio, which is why FMT is used for depletion and size segregation at surfaces.</li>
+</ul>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../fmt/bulk-structure.html">Previous · Bulk structure from FMT</a><a rel="next" href="../fmt/refinements.html">Next · Refinements of FMT</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../fmt/rosenfeld-functional.html">The Rosenfeld functional</a></li><li><a href="../foundations/thermodynamic-routes.html">Thermodynamic routes</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../fmt/refinements.html">Refinements of FMT</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

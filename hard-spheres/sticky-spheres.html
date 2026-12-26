@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticky hard spheres | Liquid State Theory</title>
+  <meta name="description" content="Baxter&#x27;s adhesive limit, its quadratic for the stickiness, and the gas-liquid transition it predicts.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html" aria-current="page">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Hard spheres and Baxter</div>
+        <h1>Sticky hard spheres</h1>
+        <p>Baxter&#x27;s adhesive limit, its quadratic for the stickiness, and the gas-liquid transition it predicts.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#baxter-s-adhesive-limit">Baxter&#x27;s adhesive limit</a></li><li class="h2"><a href="#solution">Solution</a></li><li class="h2"><a href="#consequences">Consequences</a></li></ul></nav><article class="prose"><h2 id="baxter-s-adhesive-limit">Baxter's adhesive limit</h2>
+<p>Baxter (1968) took a square well of depth <span class="math inline">$\varepsilon$</span> and width <span class="math inline">$R-\sigma$</span> and let the width go to zero while the depth grows so that the second virial coefficient stays finite:</p>
+<div class="math block">
+$$e^{-\beta u(r)}=\Theta(r-\sigma)+\frac{\sigma}{12\tau}\,\delta(r-\sigma).$$
+</div>
+<p>The dimensionless <strong>stickiness</strong> <span class="math inline">$\tau$</span> is a temperature-like parameter: <span class="math inline">$\tau\to\infty$</span> is hard spheres, small <span class="math inline">$\tau$</span> is strong adhesion. The Mayer function has a hard-core part and a surface <span class="math inline">$\delta$</span>-function, so in PY, <span class="math inline">$c=f\,y$</span> is still zero for <span class="math inline">$r&gt;\sigma$</span>, and <span class="math inline">$c$</span> has a <span class="math inline">$\delta$</span>-function at contact with weight <span class="math inline">$\frac{\sigma}{12\tau}y(\sigma)$</span>.</p>
+<h2 id="solution">Solution</h2>
+<p>The factor is the hard-sphere quadratic plus a constant that makes it jump at <span class="math inline">$r=\sigma$</span> (<span class="math inline">$\sigma=1$</span>, Baxter normalization <span class="math inline">$Q=q/2\pi$</span>):</p>
+<div class="math block">
+$$Q(r)=\tfrac{a}{2}(r^2-1)+b(r-1)+\frac{\lambda}{12},\qquad 0&lt;r&lt;1 ,$$
+</div>
+<p>with <span class="math inline">$Q=0$</span> for <span class="math inline">$r&gt;1$</span>. The jump <span class="math inline">$-Q(1^-)$</span> generates, through the second Baxter equation, a <span class="math inline">$\delta$</span>-function in <span class="math inline">$h$</span>: <span class="math inline">$h(r)\ni\frac{\lambda}{12}\delta(r-1)$</span>. Consistency of the moments gives</p>
+<div class="result">
+<p><strong>Sticky-sphere coefficients.</strong></p>
+<div class="math block">
+$$a=\frac{1+2\eta-\mu}{(1-\eta)^2},\qquad b=\frac{-3\eta+\mu}{2(1-\eta)^2},\qquad \mu=\lambda\eta(1-\eta),$$
+</div>
+<p>and the PY closure, which requires the <span class="math inline">$\delta$</span>-weight of <span class="math inline">$h$</span> to equal <span class="math inline">$y(1)/(12\tau)$</span>, gives Baxter's quadratic for <span class="math inline">$\lambda$</span>:</p>
+<div class="math block">
+$$\frac{\eta}{12}\lambda^2-\Big(\tau+\frac{\eta}{1-\eta}\Big)\lambda+\frac{1+\eta/2}{(1-\eta)^2}=0 .$$
+</div>
+<p>The physical root is the smaller one, which tends to <span class="math inline">$\lambda\to(1+\eta/2)/[(1-\eta)^2\tau]$</span> as <span class="math inline">$\tau\to\infty$</span>.</p>
+</div>
+<details>
+<summary>Derivation of the quadratic</summary>
+<p>Inside the core the second Baxter equation still gives <span class="math inline">$Q&#x27;=ar+b$</span> with <span class="math inline">$a=1-2\pi\rho\int_0^1Q$</span> and <span class="math inline">$b=2\pi\rho\int_0^1tQ$</span>; solving with the constant <span class="math inline">$\lambda/12$</span> included gives <span class="math inline">$a,b$</span> above. The contact value comes from the jump of the second equation at <span class="math inline">$r=1$</span>. Besides <span class="math inline">$Q&#x27;(1^-)=a+b$</span>, the integral now picks up the <span class="math inline">$\delta$</span>-function of <span class="math inline">$h$</span> at <span class="math inline">$|r-t|=1$</span>, which for <span class="math inline">$r\to1^+$</span> sits at <span class="math inline">$t\to0$</span>, giving <span class="math inline">$2\pi\rho\frac{\lambda}{12}Q(0)$</span>. So <span class="math inline">$y(1)=g(1^+)=a+b+2\pi\rho\frac{\lambda}{12}Q(0)$</span>. Setting <span class="math inline">$\lambda/12=y(1)/(12\tau)$</span> and simplifying gives the quadratic. These steps have been checked symbolically.</p>
+</details>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><strong>Coordination.</strong> The <span class="math inline">$\delta$</span>-function in <span class="math inline">$g$</span> means a finite number of particles are in contact: the mean number of contacts is <span class="math inline">$2\eta\lambda$</span>.</li>
+<li><strong>Gas-liquid transition.</strong> The compressibility <span class="math inline">$1-\rho\tilde c(0)=\hat Q(0)^2$</span> vanishes on a spinodal, and the compressibility route gives a critical point at <span class="math inline">$\tau_c=(2-\sqrt2)/6\approx0.0976$</span>, <span class="math inline">$\eta_c=(3\sqrt2-4)/2\approx0.121$</span>. The virial and energy routes give different critical points, a sharp example of <a href="../closures/consistency.html">route inconsistency</a>.</li>
+<li><strong>Real solutions.</strong> For small <span class="math inline">$\tau$</span> the quadratic has no real root at some densities, which marks the limit of the PY solution, not of the model.</li>
+</ul>
+<p>The sticky model shows the Baxter method handling a factor with a discontinuity. The Yukawa MSA solutions handle factors with exponential tails instead; both are finite-parameter extensions of the hard-sphere quadratic.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../hard-spheres/mixtures.html">Previous · Hard-sphere mixtures</a><a rel="next" href="../yukawa/index.html">Next · Yukawa and ionic MSA</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../hard-spheres/baxter-factorization.html">Baxter factorization</a></li><li><a href="../hard-spheres/py-hard-spheres.html">PY hard spheres (Wertheim-Thiele)</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

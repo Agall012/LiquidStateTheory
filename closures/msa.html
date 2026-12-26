@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mean spherical approximation | Liquid State Theory</title>
+  <meta name="description" content="A hard core plus the asymptotic direct correlation outside: origin, solvability and thermodynamics of the MSA.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html" aria-current="page">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Closures</div>
+        <h1>Mean spherical approximation</h1>
+        <p>A hard core plus the asymptotic direct correlation outside: origin, solvability and thermodynamics of the MSA.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#closure">Closure</a></li><li class="h2"><a href="#three-origins">Three origins</a></li><li class="h2"><a href="#why-the-msa-is-analytically-solvable">Why the MSA is analytically solvable</a></li><li class="h2"><a href="#thermodynamics">Thermodynamics</a></li><li class="h2"><a href="#weaknesses">Weaknesses</a></li></ul></nav><article class="prose"><h2 id="closure">Closure</h2>
+<p>For a hard core plus a tail, <span class="math inline">$\beta u_{ij}=\infty$</span> for <span class="math inline">$r&lt;\sigma_{ij}$</span> and <span class="math inline">$\beta u_{ij}=\beta u^t_{ij}$</span> outside, the MSA (Lebowitz and Percus 1966) imposes</p>
+<div class="result">
+<p><strong>MSA closure.</strong></p>
+<div class="math block">
+$$h_{ij}(r)=-1\quad(r&lt;\sigma_{ij}),\qquad c_{ij}(r)=-\beta u^t_{ij}(r)\quad(r&gt;\sigma_{ij}).$$
+</div>
+<p>The first condition is exact. The second is the large-<span class="math inline">$r$</span> asymptote of the exact <span class="math inline">$c$</span>, imposed at all <span class="math inline">$r$</span> outside the core. Inside the core <span class="math inline">$c_{ij}$</span> is unknown and is determined by the OZ equation.</p>
+</div>
+<p>With <span class="math inline">$u^t=0$</span> the MSA is the PY theory of hard spheres. In the multi-Yukawa notes the core DCF is written <span class="math inline">$c_{ij}=c^{\HS}_{ij}+c^Y_{ij}$</span>, where <span class="math inline">$c^{\HS}_{ij}$</span> is the PY hard-sphere DCF at the same state; <span class="math inline">$c^Y$</span> is then the Yukawa correction, which is not simply the tail continued into the core.</p>
+<h2 id="three-origins">Three origins</h2>
+<ol>
+<li><strong>Spherical model.</strong> Lebowitz and Percus obtained the MSA as the continuum analogue of the Berlin-Kac spherical model for a lattice gas with an extended hard core: the occupation constraint is replaced by a single global (spherical) constraint, which makes the model Gaussian outside the core. Hence the name.</li>
+<li><strong>Linearized HNC.</strong> Outside the core, expand the HNC closure <span class="math inline">$c=h-\ln(1+h)-\beta u$</span> to first order in <span class="math inline">$h$</span>. This gives <span class="math inline">$c=-\beta u$</span>; inside, keep <span class="math inline">$g=0$</span>. The MSA is therefore &quot;Debye-Hückel with an exact hard core&quot;.</li>
+<li><strong>Optimized random phase approximation.</strong> The random phase approximation <span class="math inline">$c=c_{\rm ref}-\beta u^t$</span> violates the core condition. Andersen and Chandler (1972) restored it by adding to <span class="math inline">$c$</span> inside the core the function that makes <span class="math inline">$h=-1$</span> there. With a PY hard-sphere reference this ORPA is the MSA.</li>
+</ol>
+<h2 id="why-the-msa-is-analytically-solvable">Why the MSA is analytically solvable</h2>
+<p>Outside the core <span class="math inline">$c$</span> is known exactly; inside, <span class="math inline">$h$</span> is known exactly. This is the same split as PY hard spheres. When <span class="math inline">$-\beta u^t$</span> is a finite sum of Yukawa functions <span class="math inline">$e^{-zr}/r$</span>, its one-dimensional representation is a sum of exponentials. The Baxter factor <span class="math inline">$q(r)$</span> is then a polynomial in the core plus exponential tails with the same inverse ranges, and the whole problem reduces to a finite set of algebraic equations (Waisman 1973; Høye and Blum 1977). The Coulomb potential is the limit <span class="math inline">$z\to0$</span> of a Yukawa, and the dipolar hard-sphere MSA was solved by Wertheim (1971) by a related decomposition.</p>
+<h2 id="thermodynamics">Thermodynamics</h2>
+<p>The energy route is the natural one for the MSA, because the internal energy involves only <span class="math inline">$g$</span> outside the core, where the closure is the asymptotically correct one. For Yukawa and Coulomb tails, Høye and Stell (1977) showed that the energy-route free energy can be obtained in closed form. The structure is</p>
+<div class="math block">
+$$\beta\Delta F=\beta\Delta U+\text{(a cubic and quadratic function of the scaling parameters }\Gamma),$$
+</div>
+<p>for example <span class="math inline">$\beta\Delta F/V=\beta\Delta U/V+\Gamma^3/3\pi$</span> for the <a href="../yukawa/ionic-msa.html">primitive model</a>. Blum and Rosenfeld (1991) showed that the MSA free energy is the extremum of a simple functional of <span class="math inline">$\Gamma$</span>; differentiating that functional at fixed <span class="math inline">$\Gamma$</span> gives the chemical potentials and pressure without differentiating the solution.</p>
+<p>The virial and compressibility routes give different results from the energy route. The compressibility route uses <span class="math inline">$\tilde c(0)$</span>, which includes the core part of <span class="math inline">$c$</span> where the MSA is least accurate.</p>
+<h2 id="weaknesses">Weaknesses</h2>
+<ul>
+<li>Outside the core, <span class="math inline">$c=-\beta u$</span> is exact only asymptotically. Near contact for strong coupling, the MSA <span class="math inline">$g(r)$</span> can become negative (for example between like-charged ions at low temperature).</li>
+<li>Strong attraction near the critical region: the MSA, like other closures, has a no-solution region and branch points; the physical solution is the branch continuously connected to zero coupling.</li>
+<li>Thermodynamic inconsistency between routes, which the <a href="consistency.html#closures-that-enforce-consistency">generalized MSA and SCOZA</a> address.</li>
+</ul>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../closures/percus-yevick.html">Previous · Percus-Yevick</a><a rel="next" href="../closures/consistency.html">Next · Thermodynamic consistency</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../closures/hnc.html">Hypernetted chain</a></li><li><a href="../closures/percus-yevick.html">Percus-Yevick</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../closures/consistency.html">Thermodynamic consistency</a></li><li><a href="../yukawa/yukawa-msa.html">Hard-core Yukawa fluid</a></li><li><a href="../yukawa/ionic-msa.html">Ionic MSA and the primitive model</a></li><li><a href="../beyond/perturbation-theory.html">Perturbation theory</a></li><li><a href="../fmt/beyond-hard-spheres.html">FMT beyond hard spheres</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

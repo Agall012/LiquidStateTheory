@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hard-core Yukawa fluid | Liquid State Theory</title>
+  <meta name="description" content="The Baxter ansatz for the hard-core Yukawa fluid, its four algebraic equations, the contact value and the energy.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html" aria-current="page">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Yukawa and ionic MSA</div>
+        <h1>Hard-core Yukawa fluid</h1>
+        <p>The Baxter ansatz for the hard-core Yukawa fluid, its four algebraic equations, the contact value and the energy.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#model-and-closure">Model and closure</a></li><li class="h2"><a href="#the-baxter-ansatz">The Baxter ansatz</a></li><li class="h3"><a href="#step-1-exterior-matching-first-baxter-equation">Step 1: exterior matching (first Baxter equation)</a></li><li class="h3"><a href="#step-2-the-core-second-baxter-equation">Step 2: the core (second Baxter equation)</a></li><li class="h3"><a href="#step-3-a-causal-equation-and-its-laplace-transform">Step 3: a causal equation and its Laplace transform</a></li><li class="h2"><a href="#structure-and-thermodynamics-from-the-solution">Structure and thermodynamics from the solution</a></li><li class="h2"><a href="#the-scaling-parameter">The scaling parameter</a></li><li class="h2"><a href="#reconstructing-g-r">Reconstructing <span class="math inline">$g(r)$</span></a></li><li class="h2"><a href="#uses">Uses</a></li></ul></nav><article class="prose"><h2 id="model-and-closure">Model and closure</h2>
+<div class="math block">
+$$\beta u(r)=\infty\quad(r&lt;\sigma),\qquad \beta u(r)=-K\delta^2\,\frac{e^{-z(r-\sigma)}}{r}\quad(r\ge\sigma),$$
+</div>
+<p>where <span class="math inline">$\delta=d\,e^{-z\sigma/2}$</span> is the contact amplitude of the <a href="../conventions.html#yukawa-interactions">general convention</a>. With <span class="math inline">$K\delta^2=\beta\varepsilon\sigma$</span> the potential at contact is <span class="math inline">$-\varepsilon$</span>. The MSA conditions are</p>
+<div class="math block">
+$$h(r)=-1\quad(r&lt;\sigma),\qquad c(r)=K\delta^2\,\frac{e^{-z(r-\sigma)}}{r}\quad(r&gt;\sigma).$$
+</div>
+<p>The model was solved by Waisman (1973); its thermodynamics by Høye and Stell (1977); and Høye and Blum (1977) gave the general structure for several Yukawa terms. The derivation below follows Baxter's method directly. Its result has been checked against a direct numerical solution of the OZ-MSA equations.</p>
+<h2 id="the-baxter-ansatz">The Baxter ansatz</h2>
+<p>The <a href="../foundations/structure-factor.html#the-one-dimensional-representation">one-dimensional representation</a> of the tail is <span class="math inline">$J_c(r)=2\pi\int_r^\infty t\,c\,\dd t=\frac{2\pi K\delta^2}{z}e^{-z(r-\sigma)}$</span> for <span class="math inline">$r&gt;\sigma$</span>, a single exponential. This suggests a factor that is a Yukawa tail of the same range outside the core:</p>
+<div class="math block">
+$$q(r)=A\,e^{-z(r-\sigma)}\qquad(r&gt;\sigma).$$
+</div>
+<p>The factorization still exists because <span class="math inline">$1-\rho\tilde c(k)$</span> is analytic in the strip <span class="math inline">$|\operatorname{Im}k|&lt;z$</span> and the same Wiener-Hopf argument applies there.</p>
+<h3 id="step-1-exterior-matching-first-baxter-equation">Step 1: exterior matching (first Baxter equation)</h3>
+<p>For <span class="math inline">$r&gt;\sigma$</span> every factor <span class="math inline">$q&#x27;(t)$</span> in the first Baxter equation is exterior, <span class="math inline">$q&#x27;(t)=-zA\,e^{-z(t-\sigma)}$</span>, so</p>
+<div class="math block">
+$$2\pi r\,c(r)=zA\,e^{-z(r-\sigma)}\Big[1-\rho\int_0^\infty e^{-zx}q(x)\,\dd x\Big]
+=zA\,e^{-z(r-\sigma)}\big[1-\rho\hat q(z)\big],$$
+</div>
+<p>with <span class="math inline">$\hat q(s)=\int_0^\infty e^{-sr}q(r)\dd r$</span> the Laplace transform. Matching to the closure:</p>
+<div class="result">
+<p><strong>Exterior condition.</strong></p>
+<div class="math block">
+$$zA\,\big[1-\rho\,\hat q(z)\big]=2\pi K\delta^2 .$$
+</div>
+</div>
+<h3 id="step-2-the-core-second-baxter-equation">Step 2: the core (second Baxter equation)</h3>
+<p>In the <span class="math inline">$g$</span>-form of the <a href="../hard-spheres/baxter-factorization.html#the-second-baxter-equation">second equation</a>, take <span class="math inline">$0&lt;r&lt;\sigma$</span>. Now <span class="math inline">$g(r)=0$</span>, and <span class="math inline">$g(|r-t|)\neq0$</span> only if <span class="math inline">$|r-t|&gt;\sigma$</span>, which inside the integral happens only for <span class="math inline">$t&gt;r+\sigma$</span>, where <span class="math inline">$q$</span> is exterior. That backward piece is</p>
+<div class="math block">
+$$2\pi\rho\int_{r+\sigma}^\infty(r-t)\,g(t-r)\,A\,e^{-z(t-\sigma)}\dd t=-2\pi\rho A\,e^{z\sigma}G(z)\;e^{-zr},
+\qquad G(z)=\int_\sigma^\infty e^{-zs}\,s\,g(s)\,\dd s .$$
+</div>
+<p>So the core derivative is the hard-sphere linear function plus one exponential:</p>
+<div class="math block">
+$$q&#x27;(r)=a\,r+b+w\,e^{-zr},\qquad w=-2\pi\rho A\,e^{z\sigma}G(z),\qquad 0&lt;r&lt;\sigma ,$$
+</div>
+<p>and, since <span class="math inline">$q$</span> is continuous at contact,</p>
+<div class="result">
+<p><strong>Yukawa Baxter factor.</strong></p>
+<div class="math block">
+$$q(r)=A+\tfrac a2(r^2-\sigma^2)+b(r-\sigma)+\frac wz\big(e^{-z\sigma}-e^{-zr}\big)\quad(0&lt;r&lt;\sigma),\qquad q(r)=A\,e^{-z(r-\sigma)}\quad(r&gt;\sigma),$$
+</div>
+<p>with <span class="math inline">$a=2\pi(1-\rho\mu_0)$</span> and <span class="math inline">$b=2\pi\rho\mu_1$</span>, where the moments <span class="math inline">$\mu_p=\int_0^\infty t^pq$</span> now include the tail (<span class="math inline">$A/z$</span> and <span class="math inline">$A(\sigma/z+1/z^2)$</span>).</p>
+</div>
+<p>The coefficient <span class="math inline">$w$</span> is the Laplace transform of <span class="math inline">$r\,g(r)$</span> at the inverse range of the potential. It is proportional to the internal energy, so the energy enters the factor directly. In the multi-Yukawa notes the same quantity, per species and mode, is the molecular potential <span class="math inline">$W_i^{(n)}$</span>.</p>
+<h3 id="step-3-a-causal-equation-and-its-laplace-transform">Step 3: a causal equation and its Laplace transform</h3>
+<p>For any <span class="math inline">$r&gt;0$</span> the backward part of the integral is the same exponential <span class="math inline">$w\,e^{-zr}$</span>, and the remaining part has <span class="math inline">$t&lt;r$</span>. So the second equation becomes a causal (Volterra) equation valid for all <span class="math inline">$r&gt;0$</span>:</p>
+<div class="math block">
+$$2\pi r\,g(r)=a\,r+b-q&#x27;(r)+w\,e^{-zr}+2\pi\rho\int_0^r(r-t)\,g(r-t)\,q(t)\,\dd t .$$
+</div>
+<p>Its Laplace transform, with <span class="math inline">$F(s)=\int_0^\infty e^{-sr}rg(r)\dd r$</span>, is</p>
+<div class="math block">
+$$2\pi F(s)\big[1-\rho\hat q(s)\big]=\frac{a}{s^2}+\frac bs+q(0^+)-s\,\hat q(s)+\frac{w}{s+z}.$$
+</div>
+<p>At <span class="math inline">$s=z$</span>, <span class="math inline">$F(z)=G(z)$</span>; eliminating <span class="math inline">$G$</span> with the definition of <span class="math inline">$w$</span> and <span class="math inline">$1-\rho\hat q(z)$</span> with the exterior condition gives the last equation.</p>
+<div class="result">
+<p><strong>The closed algebraic system.</strong></p>
+<p>The four unknowns <span class="math inline">$a,b,A,w$</span> satisfy</p>
+<div class="math block">
+$$\begin{aligned}
+a&amp;=2\pi(1-\rho\mu_0),\qquad b=2\pi\rho\mu_1,\qquad zA\big[1-\rho\hat q(z)\big]=2\pi K\delta^2,\\
+-\frac{2\pi K\delta^2\,e^{-z\sigma}}{\rho\,z\,A^2}\,w&amp;=\frac{a}{z^2}+\frac bz+q(0^+)-z\,\hat q(z)+\frac{w}{2z},
+\end{aligned}$$
+</div>
+<p>where <span class="math inline">$\mu_0,\mu_1,\hat q(z),q(0^+)$</span> are elementary integrals of the factor above. At <span class="math inline">$K=0$</span>: <span class="math inline">$A=w=0$</span> and <span class="math inline">$a,b$</span> are the <a href="../hard-spheres/py-hard-spheres.html#solution-by-baxter-s-method">PY hard-sphere values</a>. The physical solution is the branch connected continuously to that point.</p>
+</div>
+<details>
+<summary>The elementary integrals</summary>
+<p>With <span class="math inline">$E=e^{-z\sigma}$</span>,</p>
+<div class="math block">
+$$q(0^+)=A-\tfrac a2\sigma^2-b\sigma+\tfrac wz(E-1),\qquad
+\mu_0=\int_0^\sigma q\,\dd r+\frac Az,\qquad
+\mu_1=\int_0^\sigma rq\,\dd r+A\Big(\frac\sigma z+\frac1{z^2}\Big),$$
+</div>
+<div class="math block">
+$$\hat q(z)=\int_0^\sigma e^{-zr}q\,\dd r+\frac{A\,E}{2z}.$$
+</div>
+<p>The core integrals are polynomials in <span class="math inline">$\sigma$</span> times <span class="math inline">$1$</span>, <span class="math inline">$E$</span> and <span class="math inline">$E^2$</span> divided by powers of <span class="math inline">$z$</span>. In the <a href="ionic-msa.html">Coulomb limit</a> individual terms diverge as <span class="math inline">$z\to0$</span> while the combination stays finite; this is why the multi-Yukawa notes regroup the variables into screened amplitudes before taking limits.</p>
+</details>
+<h2 id="structure-and-thermodynamics-from-the-solution">Structure and thermodynamics from the solution</h2>
+<div class="result">
+<p><strong>Contact value and energy.</strong></p>
+<p>From the jump of the second equation at <span class="math inline">$r=\sigma$</span> (<span class="math inline">$q&#x27;(\sigma^-)=a\sigma+b+wE$</span>, <span class="math inline">$q&#x27;(\sigma^+)=-zA$</span>):</p>
+<div class="math block">
+$$2\pi\sigma\,g(\sigma^+)=a\sigma+b+w\,e^{-z\sigma}+zA .$$
+</div>
+<p>From <span class="math inline">$U/N=2\pi\rho\int r^2u\,g$</span> and the definition of <span class="math inline">$w$</span>:</p>
+<div class="math block">
+$$\frac{\beta U}{N}=-2\pi\rho K\delta^2e^{z\sigma}G(z)=K\delta^2\,\frac{w}{A}.$$
+</div>
+</div>
+<p>The free energy follows by <a href="../foundations/thermodynamic-routes.html#energy-route">coupling-constant integration</a> at fixed <span class="math inline">$z$</span> and <span class="math inline">$\delta$</span>:</p>
+<div class="math block">
+$$\frac{\beta F-\beta F_{\HS}}{N}=\int_0^1\frac{\dd t}{t}\,\frac{\beta U}{N}\Big|_{K\to tK}.$$
+</div>
+<p>Høye and Stell (1977) showed that this integral can be done in closed form, because along the coupling path the solution depends on <span class="math inline">$t$</span> only through algebraic scaling parameters. The resulting energy-route free energy, chemical potential and pressure need no numerical integration.</p>
+<h2 id="the-scaling-parameter">The scaling parameter</h2>
+<p>The four equations can be reorganized so that a single nonlinear equation remains, for a scaling parameter <span class="math inline">$\Gamma$</span> that plays the role of an inverse screening length; the remaining unknowns are then linear in the contact amplitude. This is the Yukawa analogue of the <a href="ionic-msa.html">primitive-model <span class="math inline">$\Gamma$</span></a>, and it reduces to it as <span class="math inline">$z\to0$</span>. For <span class="math inline">$M$</span> Yukawa terms, and for mixtures with factorized amplitudes, <span class="math inline">$\Gamma$</span> becomes an <span class="math inline">$M\times M$</span> matrix; see <a href="multi-yukawa.html">multi-Yukawa MSA</a>.</p>
+<h2 id="reconstructing-g-r">Reconstructing <span class="math inline">$g(r)$</span></h2>
+<p>The causal equation of Step 3 is a Volterra equation for <span class="math inline">$rg(r)$</span> on <span class="math inline">$r&gt;\sigma$</span>. Solving it interval by interval gives <span class="math inline">$g(r)$</span> exactly on <span class="math inline">$[\sigma,2\sigma]$</span>, then <span class="math inline">$[2\sigma,3\sigma]$</span>, and so on, as for <a href="../hard-spheres/py-hard-spheres.html#wertheim-s-laplace-transform-solution">PY hard spheres</a>. In Laplace space,</p>
+<div class="math block">
+$$2\pi F(s)=\frac{a/s^2+b/s+q(0^+)-s\hat q(s)+w/(s+z)}{1-\rho\hat q(s)},$$
+</div>
+<p>an explicit function, so <span class="math inline">$g(r)$</span> follows by expanding in <span class="math inline">$e^{-s\sigma}$</span> or by numerical inversion.</p>
+<h2 id="uses">Uses</h2>
+<ul>
+<li><strong>Reference model</strong> for colloids with screened electrostatic repulsion (<span class="math inline">$K&lt;0$</span>) and for short-ranged attraction (<span class="math inline">$K&gt;0$</span>); <span class="math inline">$z\sigma\approx1.8$</span> mimics a Lennard-Jones fluid.</li>
+<li><strong>Generalized MSA.</strong> Adding a Yukawa term to <span class="math inline">$c(r)$</span> outside the hard core keeps the problem in this class, which is how Waisman fit the Carnahan-Starling equation of state (<a href="../closures/consistency.html#closures-that-enforce-consistency">consistency</a>).</li>
+<li><strong>Building block.</strong> Any potential that can be written as a sum of Yukawas outside a hard core reduces to the <a href="multi-yukawa.html">multi-Yukawa problem</a>.</li>
+</ul>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../yukawa/index.html">Previous · Yukawa and ionic MSA</a><a rel="next" href="../yukawa/ionic-msa.html">Next · Ionic MSA and the primitive model</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../closures/msa.html">Mean spherical approximation</a></li><li><a href="../hard-spheres/baxter-factorization.html">Baxter factorization</a></li><li><a href="../hard-spheres/py-hard-spheres.html">PY hard spheres (Wertheim-Thiele)</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../yukawa/ionic-msa.html">Ionic MSA and the primitive model</a></li><li><a href="../yukawa/multi-yukawa.html">Multi-Yukawa MSA for mixtures</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

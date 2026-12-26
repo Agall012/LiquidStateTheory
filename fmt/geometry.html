@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The geometry of hard spheres | Liquid State Theory</title>
+  <meta name="description" content="The weight functions of fundamental measure theory, their Fourier transforms, and Rosenfeld&#x27;s deconvolution of the Mayer function.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html" aria-current="page">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Fundamental measure theory</div>
+        <h1>The geometry of hard spheres</h1>
+        <p>The weight functions of fundamental measure theory, their Fourier transforms, and Rosenfeld&#x27;s deconvolution of the Mayer function.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#weight-functions">Weight functions</a></li><li class="h2"><a href="#the-four-measures-of-a-sphere">The four measures of a sphere</a></li><li class="h2"><a href="#fourier-transforms">Fourier transforms</a></li><li class="h2"><a href="#deconvolution-of-the-mayer-function">Deconvolution of the Mayer function</a></li><li class="h2"><a href="#what-this-gives">What this gives</a></li></ul></nav><article class="prose"><p>The key observation of FMT is that the excluded volume of two hard spheres, the region where the Mayer function is <span class="math inline">$-1$</span>, can be written exactly in terms of geometric measures of each sphere separately.</p>
+<h2 id="weight-functions">Weight functions</h2>
+<p>For species <span class="math inline">$i$</span> with radius <span class="math inline">$R_i=s_i=\sigma_i/2$</span>:</p>
+<div class="math block">
+$$w^{(3)}_i(\mathbf r)=\Theta(R_i-r),\qquad w^{(2)}_i(\mathbf r)=\delta(R_i-r),\qquad \mathbf w^{(V2)}_i(\mathbf r)=\frac{\mathbf r}{r}\,\delta(R_i-r),$$
+</div>
+<div class="math block">
+$$w^{(1)}_i=\frac{w^{(2)}_i}{4\pi R_i},\qquad w^{(0)}_i=\frac{w^{(2)}_i}{4\pi R_i^2},\qquad \mathbf w^{(V1)}_i=\frac{\mathbf w^{(V2)}_i}{4\pi R_i}.$$
+</div>
+<p>The weighted densities are</p>
+<div class="math block">
+$$n_\alpha(\mathbf r)=\sum_i\int\rho_i(\mathbf r&#x27;)\,w^{(\alpha)}_i(\mathbf r-\mathbf r&#x27;)\,\dd\mathbf r&#x27; .$$
+</div>
+<p>So <span class="math inline">$n_3(\mathbf r)$</span> is the local packing fraction (the fraction of a point's surroundings covered by sphere volumes), <span class="math inline">$n_2$</span> is the density of sphere surfaces through <span class="math inline">$\mathbf r$</span>, and <span class="math inline">$\mathbf n_{V2}$</span> measures how unevenly those surfaces are oriented. In a uniform fluid all vector densities vanish.</p>
+<h2 id="the-four-measures-of-a-sphere">The four measures of a sphere</h2>
+<p>The integrals of the scalar weights are the four <strong>fundamental measures</strong> of a sphere:</p>
+<table>
+<thead>
+<tr>
+<th>Weight</th>
+<th>Integral</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">$w^{(3)}$</span></td>
+<td><span class="math inline">$\frac43\pi R^3$</span></td>
+<td>volume</td>
+</tr>
+<tr>
+<td><span class="math inline">$w^{(2)}$</span></td>
+<td><span class="math inline">$4\pi R^2$</span></td>
+<td>surface area</td>
+</tr>
+<tr>
+<td><span class="math inline">$w^{(1)}$</span></td>
+<td><span class="math inline">$R$</span></td>
+<td>integrated mean curvature, divided by <span class="math inline">$4\pi$</span></td>
+</tr>
+<tr>
+<td><span class="math inline">$w^{(0)}$</span></td>
+<td><span class="math inline">$1$</span></td>
+<td>Euler characteristic</td>
+</tr>
+</tbody>
+</table>
+<p>Hadwiger's theorem explains why there are exactly four. Any functional of convex bodies that is additive, invariant under rigid motions and continuous is a linear combination of these four measures. The excess free energy of a hard-body fluid at low density is built from overlaps of convex bodies, so these are the natural building blocks.</p>
+<h2 id="fourier-transforms">Fourier transforms</h2>
+<p>With <span class="math inline">$j_0(x)=\sin x/x$</span> and <span class="math inline">$j_1(x)=(\sin x-x\cos x)/x^2$</span>:</p>
+<div class="math block">
+$$\hat w^{(3)}=\frac{4\pi}{k^3}\big[\sin(kR)-kR\cos(kR)\big],\qquad
+\hat w^{(2)}=4\pi R^2j_0(kR),\qquad
+\hat w^{(1)}=R\,j_0(kR),\qquad
+\hat w^{(0)}=j_0(kR),$$
+</div>
+<div class="math block">
+$$\hat{\mathbf w}^{(V2)}=-4\pi iR^2j_1(kR)\,\hat{\mathbf k},\qquad \hat{\mathbf w}^{(V1)}=-iR\,j_1(kR)\,\hat{\mathbf k}.$$
+</div>
+<details>
+<summary>Derivation of the vector transform</summary>
+<p><span class="math inline">$\int e^{-i\mathbf k\cdot\mathbf r}\,\hat{\mathbf r}\,\delta(R-r)\,\dd\mathbf r=R^2\int\hat{\mathbf r}\,e^{-ikR\cos\theta}\dd\Omega$</span>. Only the component along <span class="math inline">$\hat{\mathbf k}$</span> survives, giving <span class="math inline">$2\pi R^2\hat{\mathbf k}\int_{-1}^1x\,e^{-ikRx}\dd x=-4\pi iR^2j_1(kR)\,\hat{\mathbf k}$</span>.</p>
+</details>
+<p>These transforms are what make FMT fast in practice: every weighted density is a convolution, computed with fast Fourier transforms.</p>
+<h2 id="deconvolution-of-the-mayer-function">Deconvolution of the Mayer function</h2>
+<div class="result">
+<p><strong>Rosenfeld (1989).</strong> For two hard spheres <span class="math inline">$i$</span> and <span class="math inline">$j$</span>, with <span class="math inline">$\ast$</span> the convolution,</p>
+<div class="math block">
+$$-f_{ij}=w^{(3)}_i\ast w^{(0)}_j+w^{(0)}_i\ast w^{(3)}_j+w^{(2)}_i\ast w^{(1)}_j+w^{(1)}_i\ast w^{(2)}_j-\mathbf w^{(V2)}_i\ast\mathbf w^{(V1)}_j-\mathbf w^{(V1)}_i\ast\mathbf w^{(V2)}_j .$$
+</div>
+<p>In Fourier space this reads</p>
+<div class="math block">
+$$\frac{4\pi}{k^3}\big[\sin(k\sigma_{ij})-k\sigma_{ij}\cos(k\sigma_{ij})\big]
+=\hat w^{(3)}_i\hat w^{(0)}_j+\hat w^{(0)}_i\hat w^{(3)}_j+\hat w^{(2)}_i\hat w^{(1)}_j+\hat w^{(1)}_i\hat w^{(2)}_j-4\pi R_iR_j(R_i+R_j)\,j_1(kR_i)\,j_1(kR_j).$$
+</div>
+<p>The last term is <span class="math inline">$\hat{\mathbf w}^{(V2)}_i\cdot\overline{\hat{\mathbf w}^{(V1)}_j}+\hat{\mathbf w}^{(V1)}_i\cdot\overline{\hat{\mathbf w}^{(V2)}_j}$</span>; the factors of <span class="math inline">$i$</span> cancel because the vector weights are odd.</p>
+</div>
+<p>The left side is the transform of the excluded volume, a sphere of radius <span class="math inline">$\sigma_{ij}=R_i+R_j$</span>. The identity has been checked numerically at several wavevectors.</p>
+<p><strong>Geometric meaning.</strong> Fix two spheres whose centres are a distance <span class="math inline">$r&lt;\sigma_{ij}$</span> apart. The terms <span class="math inline">$w^{(3)}\ast w^{(0)}$</span> count how much of one sphere's volume is &quot;seen&quot; by the other's surface, weighted by the Euler characteristic, and similarly for the others. The vector terms subtract the part of the surface-surface overlap that comes from the relative orientation of the two surfaces at their circle of intersection. The sum is the Gauss-Bonnet theorem applied to the lens-shaped overlap region, and it equals one whenever the spheres overlap.</p>
+<h2 id="what-this-gives">What this gives</h2>
+<p>At low density the exact excess free energy is <span class="math inline">$\beta\mathcal F_{\ex}=-\frac12\sum_{ij}\iint\rho_i(\mathbf r)\rho_j(\mathbf r&#x27;)f_{ij}(|\mathbf r-\mathbf r&#x27;|)\,\dd\mathbf r\dd\mathbf r&#x27;$</span>. By the deconvolution this is</p>
+<div class="math block">
+$$\beta\mathcal F_{\ex}=\int\big[n_0n_3+n_1n_2-\mathbf n_{V1}\cdot\mathbf n_{V2}\big]\dd\mathbf r+O(\rho^3),$$
+</div>
+<p>a <strong>local</strong> function of the weighted densities. Rosenfeld's idea was to keep this locality at all densities: <span class="math inline">$\beta\mathcal F_{\ex}=\int\Phi(\{n_\alpha(\mathbf r)\})\,\dd\mathbf r$</span>. The <a href="rosenfeld-functional.html">next page</a> constructs <span class="math inline">$\Phi$</span>.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../fmt/classical-dft.html">Previous · Classical density functional theory</a><a rel="next" href="../fmt/rosenfeld-functional.html">Next · The Rosenfeld functional</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../fmt/classical-dft.html">Classical density functional theory</a></li><li><a href="../oz/diagrams.html">Diagrammatic foundations</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../fmt/rosenfeld-functional.html">The Rosenfeld functional</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

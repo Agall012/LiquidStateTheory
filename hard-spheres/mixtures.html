@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hard-sphere mixtures | Liquid State Theory</title>
+  <meta name="description" content="Lebowitz&#x27;s solution with the oriented Baxter factor, contact values, BMCSL and scaled particle theory.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html" aria-current="page">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Hard spheres and Baxter</div>
+        <h1>Hard-sphere mixtures</h1>
+        <p>Lebowitz&#x27;s solution with the oriented Baxter factor, contact values, BMCSL and scaled particle theory.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#geometry-of-the-oriented-factor">Geometry of the oriented factor</a></li><li class="h2"><a href="#the-core-forces-a-quadratic">The core forces a quadratic</a></li><li class="h2"><a href="#contact-values">Contact values</a></li><li class="h2"><a href="#equations-of-state">Equations of state</a></li><li class="h2"><a href="#scaled-particle-theory">Scaled particle theory</a></li><li class="h2"><a href="#the-finite-rank-structure">The finite-rank structure</a></li></ul></nav><article class="prose"><p>Lebowitz (1964) solved PY for additive hard-sphere mixtures by extending Wertheim's Laplace method. Baxter (1970) rederived it with the matrix factorization. Here the Baxter route is followed in the notation of the multi-Yukawa notes.</p>
+<h2 id="geometry-of-the-oriented-factor">Geometry of the oriented factor</h2>
+<p>The factor <span class="math inline">$q^B_{ij}(t)$</span> is supported on <span class="math inline">$\ell_{ij}\le t\le\sigma_{ij}$</span> with <span class="math inline">$\ell_{ij}=s_j-s_i$</span>. It is convenient to use the <strong>lower-support coordinate</strong></p>
+<div class="math block">
+$$x=t+s_i-s_j\in[0,\sigma_i],\qquad \sigma_i-x=\sigma_{ij}-t .$$
+</div>
+<p>So <span class="math inline">$x$</span> runs across the diameter of species <span class="math inline">$i$</span> whatever <span class="math inline">$j$</span> is. This coordinate makes the size ordering automatic and is used throughout the multi-Yukawa notes.</p>
+<h2 id="the-core-forces-a-quadratic">The core forces a quadratic</h2>
+<p>Take <span class="math inline">$\ell_{ij}&lt;r&lt;\sigma_{ij}$</span> in the <a href="baxter-factorization.html#mixtures">second mixture Baxter equation</a>. For <span class="math inline">$t$</span> in the support of <span class="math inline">$q^B_{kj}$</span>, <span class="math inline">$\ell_{kj}\le t\le\sigma_{kj}$</span>, one has <span class="math inline">$|r-t|&lt;\sigma_{ik}$</span>, so <span class="math inline">$h_{ik}(|r-t|)=-1$</span> throughout the integral. Hence</p>
+<div class="math block">
+$$q^{B\prime}_{ij}(r)=2\pi r\big(1-R^{(0)}_j\big)+2\pi R^{(1)}_j,\qquad R^{(p)}_j=\sum_k\rho_k\int t^p\,q^B_{kj}(t)\,\dd t .$$
+</div>
+<p>The slope depends only on <span class="math inline">$j$</span>, the column index. Writing <span class="math inline">$q^{B\prime}_{ij}=P_j\,(x-s_i)+C_j$</span> with <span class="math inline">$P_j=2\pi(1-R^{(0)}_j)$</span> and <span class="math inline">$C_j-s_jP_j=2\pi R^{(1)}_j$</span>, and integrating from <span class="math inline">$q^B_{ij}(\sigma_{ij})=0$</span>:</p>
+<div class="result">
+<p><strong>PY hard-sphere mixture factor.</strong></p>
+<p>With <span class="math inline">$b_0=2\pi/\Delta_0$</span> and <span class="math inline">$\lambda_0=\pi\zeta_2/\Delta_0$</span>,</p>
+<div class="math block">
+$$q^{B,0}_{ij}(t)=-b_0\,(\sigma_i-x)\Big[s_j+\tfrac12(1+\lambda_0s_j)\,x\Big],\qquad 0\le x\le\sigma_i ,$$
+</div>
+<p>and zero otherwise. Equivalently, <span class="math inline">$P_j=b_0(1+\lambda_0s_j)$</span> and <span class="math inline">$C_j=b_0s_j$</span>.</p>
+</div>
+<details>
+<summary>Derivation of the coefficients</summary>
+<p>Integrating <span class="math inline">$q^{B\prime}_{ij}=P_j(x-s_i)+C_j$</span> from contact gives, in the centred coordinate <span class="math inline">$y=x-s_i\in[-s_i,s_i]$</span>, <span class="math inline">$q^B_{ij}=\frac{P_j}{2}(y^2-s_i^2)+C_j(y-s_i)$</span>. The two basis functions <span class="math inline">$\frac12(y^2-s_i^2)$</span> and <span class="math inline">$y-s_i$</span> have zeroth moments over <span class="math inline">$x\in[0,\sigma_i]$</span> are <span class="math inline">$-\frac23s_i^3$</span> and <span class="math inline">$-2s_i^2$</span>, and their first centred moments are <span class="math inline">$0$</span> and <span class="math inline">$\frac23s_i^3$</span>. With <span class="math inline">$m_p=\sum_i\rho_is_i^p$</span>,</p>
+<div class="math block">
+$$R^{(0)}_j=-\tfrac23m_3P_j-2m_2C_j,\qquad \textstyle\sum_k\rho_k\mu^{(1)}_{kj}=s_jR^{(0)}_j+\tfrac23m_3C_j .$$
+</div>
+<p>Substituting in <span class="math inline">$P_j=2\pi(1-R^{(0)}_j)$</span> and <span class="math inline">$C_j-s_jP_j=2\pi\sum_k\rho_k\mu^{(1)}_{kj}$</span> gives <span class="math inline">$\Delta_0C_j=2\pi s_j$</span> and <span class="math inline">$\Delta_0P_j=2\pi+4\pi m_2C_j$</span>, since <span class="math inline">$1-\frac{4\pi}{3}m_3=\Delta_0$</span>. With <span class="math inline">$m_2=\zeta_2/4$</span> this is the result. In the multi-Yukawa notes the same calculation is carried out with Yukawa basis functions added to the polynomials.</p>
+</details>
+<h2 id="contact-values">Contact values</h2>
+<p>The jump of <span class="math inline">$q^{B\prime}_{ij}$</span> at <span class="math inline">$t=\sigma_{ij}$</span> gives <span class="math inline">$2\pi\sigma_{ij}g_{ij}^c=b_0\,(s_i+s_j+\lambda_0s_is_j)$</span>:</p>
+<div class="result">
+<p><strong>PY contact values (Lebowitz).</strong></p>
+<div class="math block">
+$$g_{ij}^{\HS,c}=\frac{1}{\Delta_0}+\frac{\pi\zeta_2}{4\Delta_0^2}\,\frac{\sigma_i\sigma_j}{\sigma_{ij}}
+=\frac{1}{1-\xi_3}+\frac{3\xi_2}{(1-\xi_3)^2}\,\frac{\sigma_i\sigma_j}{\sigma_i+\sigma_j},$$
+</div>
+<p>with <span class="math inline">$\xi_n=\frac{\pi}{6}\zeta_n$</span>.</p>
+</div>
+<p>The direct correlation functions follow from the first Baxter equation. For <span class="math inline">$\sigma_i&lt;\sigma_j$</span>, <span class="math inline">$c_{ij}(r)$</span> is constant for <span class="math inline">$r&lt;(\sigma_j-\sigma_i)/2$</span> (one sphere inside the other's exclusion shell) and a cubic polynomial in <span class="math inline">$r$</span> plus a <span class="math inline">$1/r$</span> term up to <span class="math inline">$\sigma_{ij}$</span>.</p>
+<h2 id="equations-of-state">Equations of state</h2>
+<p>With <span class="math inline">$\xi_n=\frac\pi6\sum_i\rho_i\sigma_i^n$</span>:</p>
+<div class="result">
+<p><strong>PY and BMCSL mixtures.</strong></p>
+<div class="math block">
+$$\frac{\pi\beta P_c}{6}=\frac{\xi_0}{1-\xi_3}+\frac{3\xi_1\xi_2}{(1-\xi_3)^2}+\frac{3\xi_2^3}{(1-\xi_3)^3},
+\qquad
+\frac{\pi\beta P_v}{6}=\frac{\xi_0}{1-\xi_3}+\frac{3\xi_1\xi_2}{(1-\xi_3)^2}+\frac{3\xi_2^3}{(1-\xi_3)^2},$$
+</div>
+<div class="math block">
+$$\frac{\pi\beta P_{\rm BMCSL}}{6}=\frac{\xi_0}{1-\xi_3}+\frac{3\xi_1\xi_2}{(1-\xi_3)^2}+\frac{(3-\xi_3)\,\xi_2^3}{(1-\xi_3)^3}.$$
+</div>
+<p>BMCSL (Boublík 1970; Mansoori, Carnahan, Starling and Leland 1971) is <span class="math inline">$\frac23P_c+\frac13P_v$</span>, the mixture analogue of Carnahan-Starling. Its contact values are <span class="math inline">$g_{ij}=\frac{1}{1-\xi_3}+\frac{3\xi_2D_{ij}}{(1-\xi_3)^2}+\frac{2\xi_2^2D_{ij}^2}{(1-\xi_3)^3}$</span> with <span class="math inline">$D_{ij}=\sigma_i\sigma_j/(\sigma_i+\sigma_j)$</span>.</p>
+</div>
+<h2 id="scaled-particle-theory">Scaled particle theory</h2>
+<p>Reiss, Frisch and Lebowitz (1959) computed the reversible work <span class="math inline">$W(R)$</span> to create a spherical cavity of radius <span class="math inline">$R$</span>. For small <span class="math inline">$R$</span> it is known exactly (at most one particle centre fits); for large <span class="math inline">$R$</span> it is <span class="math inline">$PV_R$</span> plus surface terms. Interpolating with a cubic in <span class="math inline">$R$</span> gives</p>
+<div class="math block">
+$$\beta\mu_i^{\ex}=-\ln(1-\xi_3)+\frac{3\xi_2}{1-\xi_3}\sigma_i+\Big[\frac{3\xi_1}{1-\xi_3}+\frac{9\xi_2^2}{2(1-\xi_3)^2}\Big]\sigma_i^2+\frac{\pi\beta P}{6}\sigma_i^3 ,$$
+</div>
+<p>and the resulting pressure is exactly the PY compressibility <span class="math inline">$P_c$</span>. The coincidence is not accidental: both theories are exact for the low-order geometry of overlapping spheres. Rosenfeld's <a href="../fmt/index.html">fundamental measure theory</a> (1989) builds a density functional whose bulk limit is this SPT/PY result, which is one reason the PY hard-sphere mixture sits at the base of classical DFT.</p>
+<h2 id="the-finite-rank-structure">The finite-rank structure</h2>
+<p>The factor <span class="math inline">$q^{B,0}_{ij}$</span> is a sum of two products of a function of <span class="math inline">$i$</span> and a function of <span class="math inline">$j$</span>:</p>
+<div class="math block">
+$$q^{B,0}_{ij}(t)=-b_0(\sigma_i-x)\,s_j-\tfrac{b_0}{2}(\sigma_i-x)x\,(1+\lambda_0s_j).$$
+</div>
+<p>After Laplace transformation, <span class="math inline">$\hat q^{B,0}(p)$</span> is a matrix of rank at most two, however many species there are. This is why polydisperse PY hard spheres are as easy as monodisperse ones. Each Yukawa tail added to the potential adds separable terms of the same kind, which is the starting point of the <a href="../yukawa/multi-yukawa.html">multi-Yukawa</a> problem.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../hard-spheres/py-hard-spheres.html">Previous · PY hard spheres (Wertheim-Thiele)</a><a rel="next" href="../hard-spheres/sticky-spheres.html">Next · Sticky hard spheres</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../hard-spheres/baxter-factorization.html">Baxter factorization</a></li><li><a href="../hard-spheres/py-hard-spheres.html">PY hard spheres (Wertheim-Thiele)</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../yukawa/ionic-msa.html">Ionic MSA and the primitive model</a></li><li><a href="../yukawa/multi-yukawa.html">Multi-Yukawa MSA for mixtures</a></li><li><a href="../fmt/rosenfeld-functional.html">The Rosenfeld functional</a></li><li><a href="../fmt/bulk-structure.html">Bulk structure from FMT</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

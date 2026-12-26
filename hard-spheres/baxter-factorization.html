@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baxter factorization | Liquid State Theory</title>
+  <meta name="description" content="The Wiener-Hopf factorization of the OZ equation and the two Baxter equations, for one component and for mixtures.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html" aria-current="page">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Hard spheres and Baxter</div>
+        <h1>Baxter factorization</h1>
+        <p>The Wiener-Hopf factorization of the OZ equation and the two Baxter equations, for one component and for mixtures.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#the-factorization">The factorization</a></li><li class="h2"><a href="#the-first-baxter-equation">The first Baxter equation</a></li><li class="h2"><a href="#the-second-baxter-equation">The second Baxter equation</a></li><li class="h2"><a href="#how-the-equations-are-used">How the equations are used</a></li><li class="h2"><a href="#mixtures">Mixtures</a></li><li class="h2"><a href="#normalizations-in-the-literature">Normalizations in the literature</a></li></ul></nav><article class="prose"><p>Baxter (1968, 1970) showed that when <span class="math inline">$c(r)$</span> vanishes beyond some range <span class="math inline">$R$</span>, the OZ equation can be rewritten as two real-space equations on finite intervals, one involving <span class="math inline">$c$</span> and one involving <span class="math inline">$h$</span>. Each closure condition then applies on exactly the interval where it is known.</p>
+<h2 id="the-factorization">The factorization</h2>
+<p>Suppose <span class="math inline">$c(r)=0$</span> for <span class="math inline">$r&gt;R$</span>. By the <a href="../foundations/structure-factor.html#the-one-dimensional-representation">one-dimensional representation</a>,</p>
+<div class="math block">
+$$1-\rho\tilde c(k)=1-\rho\int_{-R}^{R}e^{ikr}J_c(r)\,\dd r,\qquad 2\pi r\,c(r)=-J_c&#x27;(r).$$
+</div>
+<p>This is an entire function of <span class="math inline">$k$</span>. For real <span class="math inline">$k$</span> it equals <span class="math inline">$1/S(k)&gt;0$</span>. A theorem on such functions (Wiener-Hopf, or Paley-Wiener) then guarantees the factorization:</p>
+<div class="result">
+<p><strong>Baxter factorization.</strong></p>
+<div class="math block">
+$$1-\rho\tilde c(k)=\hat Q(k)\,\hat Q(-k),\qquad \hat Q(k)=1-\rho\int_0^{R}e^{ikr}q(r)\,\dd r ,$$
+</div>
+<p>with <span class="math inline">$q(r)$</span> real, supported on <span class="math inline">$[0,R]$</span>, and <span class="math inline">$\hat Q(k)$</span> free of zeros in the upper half plane <span class="math inline">$\operatorname{Im}k\ge0$</span>.</p>
+</div>
+<p><span class="math inline">$\hat Q(k)$</span> is analytic and bounded in the upper half plane, and <span class="math inline">$\hat Q(-k)$</span> in the lower half plane. The zero-free condition picks out the unique factor continuously connected to <span class="math inline">$q=0$</span> at zero density. Other factorizations exist (moving zeros between the half planes), and they give unphysical solutions. In the <a href="../yukawa/multi-yukawa.html">multi-Yukawa MSA</a> this condition becomes the choice of the principal branch of the algebraic equations.</p>
+<h2 id="the-first-baxter-equation">The first Baxter equation</h2>
+<p>Multiply out the factorization and compare the coefficients of <span class="math inline">$e^{ikr}$</span>.</p>
+<div class="result">
+<p><strong>First Baxter equation.</strong></p>
+<p>For <span class="math inline">$0&lt;r&lt;R$</span>,</p>
+<div class="math block">
+$$J_c(r)=q(r)-\rho\int_r^{R}q(t)\,q(t-r)\,\dd t,
+\qquad
+2\pi r\,c(r)=-q&#x27;(r)+\rho\int_r^{R}q&#x27;(t)\,q(t-r)\,\dd t .$$
+</div>
+<p>The second form assumes <span class="math inline">$q(R)=0$</span> (true for PY hard spheres; the <a href="sticky-spheres.html">sticky case</a> has a jump at <span class="math inline">$R$</span>).</p>
+</div>
+<details>
+<summary>Derivation</summary>
+<div class="math block">
+$$\hat Q(k)\hat Q(-k)=1-\rho\int_0^Re^{ikr}q(r)\dd r-\rho\int_0^Re^{-ikr}q(r)\dd r+\rho^2\iint e^{ik(t-t&#x27;)}q(t)q(t&#x27;)\,\dd t\,\dd t&#x27; .$$
+</div>
+<p>In the double integral put <span class="math inline">$r=t-t&#x27;$</span>. Then the coefficient of <span class="math inline">$e^{ikr}$</span> is <span class="math inline">$\rho^2\int q(t)q(t-r)\,\dd t$</span>. Comparing with <span class="math inline">$1-\rho\int e^{ikr}J_c$</span> and taking <span class="math inline">$r&gt;0$</span> (where the <span class="math inline">$e^{-ikr}$</span> term contributes nothing) gives <span class="math inline">$J_c(r)=q(r)-\rho\int_r^Rq(t)q(t-r)\dd t$</span>. Differentiate, using <span class="math inline">$\partial_rq(t-r)=-q&#x27;(t-r)$</span>, integrate by parts and use <span class="math inline">$q(R)=0$</span>.</p>
+</details>
+<h2 id="the-second-baxter-equation">The second Baxter equation</h2>
+<p>The OZ equation is <span class="math inline">$[1-\rho\tilde c][1+\rho\tilde h]=1$</span>, so</p>
+<div class="math block">
+$$\hat Q(-k)\,\big[1+\rho\tilde h(k)\big]=\frac{1}{\hat Q(k)} .$$
+</div>
+<p>The right side is analytic and tends to <span class="math inline">$1$</span> in the upper half plane, so it is <span class="math inline">$1$</span> plus the transform of a function supported on <span class="math inline">$r&gt;0$</span>. Write <span class="math inline">$\tilde h=\int e^{ikr}J_h(r)\dd r$</span> with <span class="math inline">$J_h(r)=2\pi\int_{|r|}^\infty t\,h(t)\dd t$</span> and require the left side to have no <span class="math inline">$e^{ikr}$</span> components with <span class="math inline">$r&lt;0$</span>:</p>
+<div class="result">
+<p><strong>Second Baxter equation.</strong></p>
+<p>For <span class="math inline">$r&gt;0$</span>,</p>
+<div class="math block">
+$$J_h(r)=q(r)+\rho\int_0^{R}q(t)\,J_h(r-t)\,\dd t,
+\qquad
+2\pi r\,h(r)=-q&#x27;(r)+2\pi\rho\int_0^{R}(r-t)\,h(|r-t|)\,q(t)\,\dd t .$$
+</div>
+<p>Writing <span class="math inline">$h=g-1$</span> and integrating the <span class="math inline">$-1$</span> terms gives the form used in the multi-Yukawa notes,</p>
+<div class="math block">
+$$2\pi r\,g(r)=a\,r+b-q&#x27;(r)+2\pi\rho\int_0^R(r-t)\,g(|r-t|)\,q(t)\,\dd t,
+\qquad a=2\pi\Big(1-\rho\!\int_0^Rq\Big),\ \ b=2\pi\rho\!\int_0^Rt\,q .$$
+</div>
+</div>
+<details>
+<summary>Derivation</summary>
+<p>The coefficient of <span class="math inline">$e^{ikx}$</span> in <span class="math inline">$\hat Q(-k)[1+\rho\tilde h(k)]$</span> is</p>
+<div class="math block">
+$$\rho J_h(x)-\rho q(-x)-\rho^2\int_0^Rq(t)J_h(x+t)\,\dd t .$$
+</div>
+<p>For <span class="math inline">$x&lt;0$</span> this must vanish. Put <span class="math inline">$r=-x&gt;0$</span> and use <span class="math inline">$J_h(-y)=J_h(y)$</span>: <span class="math inline">$J_h(r)=q(r)+\rho\int_0^Rq(t)J_h(r-t)\dd t$</span>. Differentiate with <span class="math inline">$J_h&#x27;(y)=-2\pi y\,h(|y|)$</span>. The <span class="math inline">$-1$</span> in <span class="math inline">$h=g-1$</span> contributes <span class="math inline">$2\pi\rho\int(r-t)q(t)\dd t=r\,2\pi\rho\mu_0-2\pi\rho\mu_1$</span>, with <span class="math inline">$\mu_p=\int_0^Rt^pq$</span>.</p>
+</details>
+<h2 id="how-the-equations-are-used">How the equations are used</h2>
+<p>The two equations split the work exactly along the closure:</p>
+<ul>
+<li>The <strong>second</strong> equation holds for all <span class="math inline">$r&gt;0$</span>. Inside the core, <span class="math inline">$h=-1$</span> is known, and the equation becomes a condition on <span class="math inline">$q&#x27;$</span> alone. For PY hard spheres this forces <span class="math inline">$q(r)$</span> to be a quadratic polynomial.</li>
+<li>The <strong>first</strong> equation, evaluated <em>outside</em> the core where <span class="math inline">$c$</span> is known (<span class="math inline">$c=0$</span> for PY, <span class="math inline">$c=-\beta u$</span> for the MSA), fixes the exterior part of <span class="math inline">$q$</span>. It then gives <span class="math inline">$c(r)$</span> <em>inside</em> the core once <span class="math inline">$q$</span> is known.</li>
+<li>The <strong>contact value</strong> follows from the jump of <span class="math inline">$q&#x27;$</span> at <span class="math inline">$r=\sigma$</span> in the second equation, since the integral term is continuous: <span class="math inline">$2\pi\sigma\,g(\sigma^+)=q&#x27;(\sigma^-)-q&#x27;(\sigma^+)$</span> (plus a <span class="math inline">$\delta$</span>-function term in the sticky case).</li>
+<li>The <strong>compressibility</strong> is <span class="math inline">$1-\rho\tilde c(0)=\hat Q(0)^2=(1-\rho\mu_0)^2$</span>.</li>
+</ul>
+<h2 id="mixtures">Mixtures</h2>
+<p>For a mixture with <span class="math inline">$\tilde C_{ij}=\sqrt{\rho_i\rho_j}\tilde c_{ij}$</span> the factorization is a matrix one. In the notation of the multi-Yukawa notes,</p>
+<div class="math block">
+$$I-\tilde C(k)=\mathcal Q(k)\,\mathcal Q(k)^\dagger,\qquad
+\mathcal Q_{ij}(k)=\delta_{ij}-\sqrt{\rho_i\rho_j}\int e^{ikt}q^B_{ij}(t)\,\dd t ,$$
+</div>
+<p>with <span class="math inline">$q^B_{ij}(t)$</span> supported on <span class="math inline">$t\ge\ell_{ij}=s_j-s_i$</span>. The lower limit can be negative: the factor is <strong>oriented</strong>, and <span class="math inline">$q^B_{ij}\neq q^B_{ji}$</span> in general.</p>
+<div class="result">
+<p><strong>Mixture Baxter equations.</strong></p>
+<div class="math block">
+$$2\pi r\,c_{ij}(r)=-\frac{\dd}{\dd r}S^B_{ij}(r),\qquad
+S^B_{ij}(r)=q^B_{ij}(r)+q^B_{ji}(-r)-\sum_k\rho_k\int q^B_{ik}(t)\,q^B_{jk}(t-r)\,\dd t ,$$
+</div>
+<div class="math block">
+$$2\pi r\,h_{ij}(r)=-q^{B\prime}_{ij}(r)+2\pi\sum_k\rho_k\int(r-t)\,h_{ik}(|r-t|)\,q^B_{kj}(t)\,\dd t,\qquad r&gt;\max(0,\ell_{ij}).$$
+</div>
+</div>
+<details>
+<summary>Derivation</summary>
+<p>Expanding <span class="math inline">$(\mathcal Q\mathcal Q^\dagger)_{ij}$</span> gives <span class="math inline">$\delta_{ij}-\sqrt{\rho_i\rho_j}\big[\int e^{ikt}q^B_{ij}+\int e^{-ikt}q^B_{ji}\big]+\sqrt{\rho_i\rho_j}\sum_k\rho_k\iint e^{ik(t-t&#x27;)}q^B_{ik}(t)q^B_{jk}(t&#x27;)$</span>. Matching coefficients of <span class="math inline">$e^{ikr}$</span> against <span class="math inline">$\delta_{ij}-\sqrt{\rho_i\rho_j}\int e^{ikr}J_{c,ij}$</span> gives <span class="math inline">$J_{c,ij}=S^B_{ij}$</span>. For the second equation write OZ as <span class="math inline">$(I+\tilde H)\mathcal Q=(\mathcal Q^\dagger)^{-1}$</span>; the right side is analytic in the lower half plane, so the left side has no components on the corresponding half line. This gives the integrated equation <span class="math inline">$J_{h,ij}(r)=q^B_{ij}(r)+\sum_k\rho_k\int J_{h,ik}(r-t)q^B_{kj}(t)\dd t$</span>, whose derivative is the result. The support <span class="math inline">$t\ge s_j-s_i$</span> is what makes the hard-core conditions <span class="math inline">$h_{ik}=-1$</span> for <span class="math inline">$|r-t|&lt;\sigma_{ik}$</span> apply inside the integral whenever <span class="math inline">$r&lt;\sigma_{ij}$</span>; see <a href="mixtures.html">mixtures</a>.</p>
+</details>
+<h2 id="normalizations-in-the-literature">Normalizations in the literature</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Factor</th>
+<th>Transform</th>
+<th>First equation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baxter (1968, 1970)</td>
+<td><span class="math inline">$Q(r)$</span></td>
+<td><span class="math inline">$1-2\pi\rho\int e^{ikr}Q$</span></td>
+<td><span class="math inline">$r\,c=-Q&#x27;+2\pi\rho\int Q&#x27;(t)Q(t-r)$</span></td>
+</tr>
+<tr>
+<td>These notes and the multi-Yukawa notes</td>
+<td><span class="math inline">$q=2\pi Q$</span></td>
+<td><span class="math inline">$1-\rho\int e^{ikr}q$</span></td>
+<td><span class="math inline">$2\pi r\,c=-q&#x27;+\rho\int q&#x27;(t)q(t-r)$</span></td>
+</tr>
+<tr>
+<td>Laplace form (Wertheim, Blum)</td>
+<td><span class="math inline">$\hat q(p)=\int e^{-pt}q$</span></td>
+<td><span class="math inline">$k=ip$</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../hard-spheres/index.html">Previous · Hard spheres and Baxter factorization</a><a rel="next" href="../hard-spheres/py-hard-spheres.html">Next · PY hard spheres (Wertheim-Thiele)</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../foundations/structure-factor.html">Structure factor and transforms</a></li><li><a href="../oz/ornstein-zernike.html">The Ornstein-Zernike equation</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../hard-spheres/py-hard-spheres.html">PY hard spheres (Wertheim-Thiele)</a></li><li><a href="../hard-spheres/mixtures.html">Hard-sphere mixtures</a></li><li><a href="../hard-spheres/sticky-spheres.html">Sticky hard spheres</a></li><li><a href="../yukawa/yukawa-msa.html">Hard-core Yukawa fluid</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notation and conventions | Liquid State Theory</title>
+  <meta name="description" content="The Fourier, Baxter and Yukawa conventions used on every page.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  
+  <script defer src="assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="index.html">Home</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="foundations/index.html">Foundations</a></li><li><a href="oz/index.html">Ornstein-Zernike</a></li><li><a href="closures/index.html">Closures</a></li><li><a href="hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="beyond/index.html">Perturbation theory</a></li><li><a href="fmt/index.html">Fundamental measure theory</a></li><li><a href="references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Notes</div>
+        <h1>Notation and conventions</h1>
+        <p>The Fourier, Baxter and Yukawa conventions used on every page.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#basic-quantities">Basic quantities</a></li><li class="h2"><a href="#hard-spheres-and-mixtures">Hard spheres and mixtures</a></li><li class="h2"><a href="#fourier-transforms">Fourier transforms</a></li><li class="h2"><a href="#baxter-normalization">Baxter normalization</a></li><li class="h2"><a href="#yukawa-interactions">Yukawa interactions</a></li><li class="h2"><a href="#reading-the-boxes">Reading the boxes</a></li></ul></nav><article class="prose"><p>These conventions are used on every page. They follow the multi-Yukawa MSA research notes this project builds toward, so that the final pages connect without change of notation.</p>
+<h2 id="basic-quantities">Basic quantities</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">$\beta=1/k_BT$</span></td>
+<td>inverse temperature</td>
+</tr>
+<tr>
+<td><span class="math inline">$\rho$</span>, <span class="math inline">$\rho_i$</span></td>
+<td>number density (one component), density of species <span class="math inline">$i$</span></td>
+</tr>
+<tr>
+<td><span class="math inline">$u(r)$</span>, <span class="math inline">$u_{ij}(r)$</span></td>
+<td>pair potential</td>
+</tr>
+<tr>
+<td><span class="math inline">$f(r)=e^{-\beta u(r)}-1$</span></td>
+<td>Mayer function</td>
+</tr>
+<tr>
+<td><span class="math inline">$g(r)$</span></td>
+<td>radial distribution function (RDF)</td>
+</tr>
+<tr>
+<td><span class="math inline">$h(r)=g(r)-1$</span></td>
+<td>total correlation function</td>
+</tr>
+<tr>
+<td><span class="math inline">$c(r)$</span></td>
+<td>direct correlation function (DCF)</td>
+</tr>
+<tr>
+<td><span class="math inline">$\gamma(r)=h(r)-c(r)$</span></td>
+<td>indirect (series, chain) correlation function</td>
+</tr>
+<tr>
+<td><span class="math inline">$y(r)=g(r)e^{\beta u(r)}$</span></td>
+<td>cavity distribution function</td>
+</tr>
+<tr>
+<td><span class="math inline">$B(r)$</span></td>
+<td>bridge function, defined by <span class="math inline">$g=\exp(-\beta u+\gamma+B)$</span></td>
+</tr>
+<tr>
+<td><span class="math inline">$w(r)=-k_BT\ln g(r)$</span></td>
+<td>potential of mean force</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hard-spheres-and-mixtures">Hard spheres and mixtures</h2>
+<ul>
+<li>Diameters <span class="math inline">$\sigma_i$</span>, radii <span class="math inline">$s_i=\sigma_i/2$</span>, additive contact distance <span class="math inline">$\sigma_{ij}=s_i+s_j$</span>.</li>
+<li>Density moments <span class="math inline">$\zeta_k=\sum_i\rho_i\sigma_i^k$</span>. (Many papers use <span class="math inline">$\xi_k=\frac{\pi}{6}\zeta_k$</span>.)</li>
+<li><span class="math inline">$\Delta_0=1-\frac{\pi}{6}\zeta_3$</span>. For one component <span class="math inline">$\Delta_0=1-\eta$</span>, with packing fraction <span class="math inline">$\eta=\pi\rho\sigma^3/6$</span>.</li>
+<li>Contact values are written <span class="math inline">$g_{ij}^c=g_{ij}(\sigma_{ij}^+)$</span>.</li>
+</ul>
+<div class="note">
+<p><strong>Two uses of eta.</strong></p>
+<p>On the pages about classical results <span class="math inline">$\eta$</span> is the packing fraction. In the multi-Yukawa notes the symbol <span class="math inline">$\eta^{(n)}$</span> always carries a mode index and means something else. The superscript keeps them apart.</p>
+</div>
+<h2 id="fourier-transforms">Fourier transforms</h2>
+<p>For a radial function the three-dimensional Fourier transform is</p>
+<div class="math block">
+$$\tilde f(k)=\int e^{i\mathbf k\cdot\mathbf r}f(r)\,\dd\mathbf r=4\pi\int_0^\infty r^2 f(r)\,j_0(kr)\,\dd r=\frac{4\pi}{k}\int_0^\infty r\sin(kr)\,f(r)\,\dd r,$$
+</div>
+<p>with <span class="math inline">$j_0(x)=\sin x/x$</span>, and the inverse is</p>
+<div class="math block">
+$$f(r)=\frac{1}{2\pi^2}\int_0^\infty k^2\tilde f(k)\,j_0(kr)\,\dd k.$$
+</div>
+<p>The structure factor matrix of a mixture is <span class="math inline">$\mathcal S_{ij}(k)=\delta_{ij}+\sqrt{\rho_i\rho_j}\,\tilde h_{ij}(k)$</span>.</p>
+<h2 id="baxter-normalization">Baxter normalization</h2>
+<p>The Baxter factor is written <span class="math inline">$q(r)$</span> (one component) or <span class="math inline">$q^B_{ij}(r)$</span> (mixtures), normalized so that</p>
+<div class="math block">
+$$1-\rho\tilde c(k)=\hat Q(k)\hat Q(-k),\qquad \hat Q(k)=1-\rho\int e^{ikr}q(r)\,\dd r ,$$
+</div>
+<p>and the first Baxter equation reads <span class="math inline">$2\pi r\,c(r)=-\dfrac{\dd}{\dd r}S(r)$</span>. Baxter's original papers use <span class="math inline">$Q(r)=q(r)/2\pi$</span> with <span class="math inline">$\hat Q(k)=1-2\pi\rho\int e^{ikr}Q(r)\,\dd r$</span>. For mixtures the support of <span class="math inline">$q^B_{ij}(t)$</span> begins at <span class="math inline">$\ell_{ij}=s_j-s_i$</span>, so the factor is oriented and in general <span class="math inline">$q^B_{ij}\ne q^B_{ji}$</span>.</p>
+<h2 id="yukawa-interactions">Yukawa interactions</h2>
+<p>A mixture of hard spheres with <span class="math inline">$M$</span> factorized Yukawa tails is written</p>
+<div class="math block">
+$$\beta u_{ij}(r)=\begin{cases}\infty, &amp; r&lt;\sigma_{ij},\\[2pt]
+-\displaystyle\sum_{n=1}^{M}K_n\,d_i^{(n)}d_j^{(n)}\,\frac{e^{-z_nr}}{r}, &amp; r\ge\sigma_{ij}.\end{cases}$$
+</div>
+<p><span class="math inline">$K_n$</span> is a signed strength (<span class="math inline">$K_n&gt;0$</span> is attraction between like-sign amplitudes), <span class="math inline">$z_n&gt;0$</span> an inverse range and <span class="math inline">$d_i^{(n)}$</span> a species amplitude. The contact amplitude is <span class="math inline">$\delta_i^{(n)}=d_i^{(n)}e^{-z_ns_i}$</span>, so that <span class="math inline">$\beta u_{ij}=-\sum_nK_n\delta_i^{(n)}\delta_j^{(n)}e^{-z_n(r-\sigma_{ij})}/r$</span>.</p>
+<p>Two familiar special cases:</p>
+<ul>
+<li><strong>One-component Yukawa fluid</strong> with contact energy <span class="math inline">$-\varepsilon$</span>: <span class="math inline">$\beta u(r)=-\beta\varepsilon\,\sigma\,e^{-z(r-\sigma)}/r$</span>, so <span class="math inline">$K\delta^2=\beta\varepsilon\sigma$</span>.</li>
+<li><strong>Primitive model electrolyte</strong>: <span class="math inline">$\beta u_{ij}=\ell_BZ_iZ_j/r$</span> with Bjerrum length <span class="math inline">$\ell_B=\beta e^2/(4\pi\varepsilon_0\varepsilon_r)$</span>. This is the limit <span class="math inline">$z\to0$</span> with <span class="math inline">$K=-\ell_B$</span> and <span class="math inline">$d_i=Z_i$</span>. The Debye screening parameter is <span class="math inline">$\kappa^2=4\pi\ell_B\sum_i\rho_iZ_i^2$</span>.</li>
+</ul>
+<h2 id="reading-the-boxes">Reading the boxes</h2>
+<div class="result">
+<p><strong>Key result.</strong></p>
+<p>Boxes with a crimson edge hold the results that later pages use.</p>
+</div>
+<details>
+<summary>Derivation</summary>
+<p>Derivations are folded into boxes like this one. Click the title to open one.</p>
+</details>
+</article></div>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thermodynamic consistency | Liquid State Theory</title>
+  <meta name="description" content="Why the thermodynamic routes disagree for approximate closures, and closures built to make them agree.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html" aria-current="page">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Closures</div>
+        <h1>Thermodynamic consistency</h1>
+        <p>Why the thermodynamic routes disagree for approximate closures, and closures built to make them agree.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#why-the-routes-disagree">Why the routes disagree</a></li><li class="h2"><a href="#how-the-classical-closures-fare">How the classical closures fare</a></li><li class="h2"><a href="#closures-that-enforce-consistency">Closures that enforce consistency</a></li><li class="h2"><a href="#the-energy-route-of-the-msa">The energy route of the MSA</a></li></ul></nav><article class="prose"><h2 id="why-the-routes-disagree">Why the routes disagree</h2>
+<p>The three routes are derived from the exact <span class="math inline">$g$</span> and use different identities of statistical mechanics: the virial theorem, the fluctuation formula, and the derivative of <span class="math inline">$\ln Z$</span> with respect to <span class="math inline">$\beta$</span>. An approximate <span class="math inline">$g$</span> satisfies none of these identities in general. For example, consistency between virial and compressibility requires</p>
+<div class="math block">
+$$\frac{\partial}{\partial\rho}\Big[\rho-\frac{2\pi\beta\rho^2}{3}\int r^3u&#x27;g\,\dd r\Big]=1-\rho\tilde c(0),$$
+</div>
+<p>which is a condition on the density derivative of <span class="math inline">$g$</span> that no closure written pointwise in <span class="math inline">$r$</span> can guarantee.</p>
+<h2 id="how-the-classical-closures-fare">How the classical closures fare</h2>
+<table>
+<thead>
+<tr>
+<th>Closure</th>
+<th>Energy-virial</th>
+<th>Virial-compressibility</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HNC</td>
+<td>consistent</td>
+<td>inconsistent</td>
+<td>follows from the <a href="hnc.html#variational-formulation">HNC free-energy functional</a></td>
+</tr>
+<tr>
+<td>PY</td>
+<td>(energy route undefined for hard spheres)</td>
+<td>inconsistent</td>
+<td>HS: virial EOS low, compressibility EOS high</td>
+</tr>
+<tr>
+<td>MSA</td>
+<td>inconsistent</td>
+<td>inconsistent</td>
+<td>energy route preferred; closed-form free energy for Yukawa and Coulomb tails</td>
+</tr>
+</tbody>
+</table>
+<p>For PY hard spheres the two routes bracket the simulation data, and the <a href="../hard-spheres/py-hard-spheres.html#equations-of-state">Carnahan-Starling</a> equation is their weighted average,</p>
+<div class="math block">
+$$Z_{\rm CS}=\tfrac23Z_c+\tfrac13Z_v=\frac{1+\eta+\eta^2-\eta^3}{(1-\eta)^3}.$$
+</div>
+<h2 id="closures-that-enforce-consistency">Closures that enforce consistency</h2>
+<p>These closures contain a free parameter or function chosen so that two routes agree.</p>
+<ul>
+<li><strong>Rogers-Young (1984).</strong> Mix PY and HNC with <span class="math inline">$f(r)=1-e^{-\alpha r}$</span> and fix <span class="math inline">$\alpha$</span> by virial-compressibility consistency. PY at short range, HNC at long range.</li>
+<li><strong>Zerah-Hansen HMSA (1986).</strong> The same idea with HNC and MSA, for potentials with a soft repulsive part <span class="math inline">$u_R$</span> and attractive part <span class="math inline">$u_A$</span>.</li>
+<li><strong>Modified HNC (Rosenfeld and Ashcroft 1979).</strong> Use the hard-sphere bridge function, assumed universal, with an effective diameter fixed by consistency.</li>
+<li><strong>Generalized MSA (Waisman 1973; Høye, Stell and Waisman 1976).</strong> Add a Yukawa term to the MSA <span class="math inline">$c(r)$</span> outside the core, with amplitude and range chosen to reproduce a prescribed equation of state (for hard spheres, Carnahan-Starling). Because the added term is Yukawa, the problem stays within the <a href="../yukawa/yukawa-msa.html">Yukawa MSA</a> and remains analytic.</li>
+<li><strong>SCOZA (Høye and Stell).</strong> Write <span class="math inline">$c=c_{\HS}+K(\rho,T)\,w(r)$</span> outside the core in MSA form, and determine <span class="math inline">$K(\rho,T)$</span> by requiring energy-compressibility consistency. The result is a partial differential equation in <span class="math inline">$(\rho,T)$</span>, which gives accurate critical behaviour.</li>
+</ul>
+<h2 id="the-energy-route-of-the-msa">The energy route of the MSA</h2>
+<p>For the MSA with Yukawa or Coulomb tails, the energy route has an extra property: the internal energy depends on the state only through the solution of a small algebraic system (one scaling parameter <span class="math inline">$\Gamma$</span> for the restricted primitive model, an <span class="math inline">$M\times M$</span> matrix for <span class="math inline">$M$</span> Yukawa modes). Integrating the energy over the coupling strength then gives the free energy in closed form. This is the structure exploited throughout the <a href="../yukawa/index.html">Yukawa and ionic MSA pages</a>.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../closures/msa.html">Previous · Mean spherical approximation</a><a rel="next" href="../hard-spheres/index.html">Next · Hard spheres and Baxter factorization</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../foundations/thermodynamic-routes.html">Thermodynamic routes</a></li><li><a href="../closures/hnc.html">Hypernetted chain</a></li><li><a href="../closures/percus-yevick.html">Percus-Yevick</a></li><li><a href="../closures/msa.html">Mean spherical approximation</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

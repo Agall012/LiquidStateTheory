@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classical density functional theory | Liquid State Theory</title>
+  <meta name="description" content="The grand potential as a functional of the density, the direct correlation functions as its derivatives, and why hard spheres need a special functional.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html" aria-current="page">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Fundamental measure theory</div>
+        <h1>Classical density functional theory</h1>
+        <p>The grand potential as a functional of the density, the direct correlation functions as its derivatives, and why hard spheres need a special functional.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#the-variational-principle">The variational principle</a></li><li class="h2"><a href="#the-correlation-hierarchy">The correlation hierarchy</a></li><li class="h2"><a href="#why-hard-spheres-need-a-special-functional">Why hard spheres need a special functional</a></li></ul></nav><article class="prose"><p>Classical density functional theory (DFT) is the framework that FMT lives in. It turns the statistical mechanics of an inhomogeneous fluid into the minimization of a functional of the one-body density.</p>
+<h2 id="the-variational-principle">The variational principle</h2>
+<p>For a fluid of species <span class="math inline">$i$</span> in external potentials <span class="math inline">$\phi_i(\mathbf r)$</span>, at temperature <span class="math inline">$T$</span> and chemical potentials <span class="math inline">$\mu_i$</span>, define</p>
+<div class="math block">
+$$\Omega[\{\rho_i\}]=\mathcal F[\{\rho_i\}]+\sum_i\int\rho_i(\mathbf r)\big[\phi_i(\mathbf r)-\mu_i\big]\dd\mathbf r .$$
+</div>
+<p>Mermin's theorem (extended to classical fluids by Evans, 1979) states that the intrinsic free energy <span class="math inline">$\mathcal F$</span> is a unique functional of the densities, independent of <span class="math inline">$\phi_i$</span>, and that <span class="math inline">$\Omega$</span> is minimized by the equilibrium densities, where it equals the grand potential.</p>
+<div class="result">
+<p><strong>Euler-Lagrange equation.</strong> Split <span class="math inline">$\mathcal F=\mathcal F_{\rm id}+\mathcal F_{\ex}$</span> with <span class="math inline">$\beta\mathcal F_{\rm id}=\sum_i\int\rho_i\big[\ln(\Lambda_i^3\rho_i)-1\big]\dd\mathbf r$</span>. Then</p>
+<div class="math block">
+$$\rho_i(\mathbf r)=\Lambda_i^{-3}\exp\Big[\beta\mu_i-\beta\phi_i(\mathbf r)+c^{(1)}_i(\mathbf r)\Big],\qquad
+c^{(1)}_i(\mathbf r)=-\frac{\delta\beta\mathcal F_{\ex}}{\delta\rho_i(\mathbf r)} .$$
+</div>
+<p>In terms of the bulk density, <span class="math inline">$\rho_i(\mathbf r)=\rho_i^b\exp\big[-\beta\phi_i(\mathbf r)+c^{(1)}_i(\mathbf r)-c^{(1)}_{i,b}\big]$</span>.</p>
+</div>
+<p>The one-body direct correlation function <span class="math inline">$c^{(1)}_i$</span> is the excess part of the local chemical potential, <span class="math inline">$-k_BTc^{(1)}_i$</span>. Without it this is the barometric (ideal gas) law.</p>
+<h2 id="the-correlation-hierarchy">The correlation hierarchy</h2>
+<p>Higher derivatives define the direct correlation functions:</p>
+<div class="math block">
+$$c^{(2)}_{ij}(\mathbf r_1,\mathbf r_2)=\frac{\delta c^{(1)}_i(\mathbf r_1)}{\delta\rho_j(\mathbf r_2)}=-\frac{\delta^2\beta\mathcal F_{\ex}}{\delta\rho_i(\mathbf r_1)\,\delta\rho_j(\mathbf r_2)} .$$
+</div>
+<p>As shown on the <a href="../oz/ornstein-zernike.html#density-functional-derivation">OZ page</a>, <span class="math inline">$c^{(2)}$</span> is linked to <span class="math inline">$h$</span> by the OZ equation, because the two density-response kernels are inverse operators. So a free-energy functional is a closure, and a closure is a statement about <span class="math inline">$\mathcal F_{\ex}$</span>.</p>
+<p>Two exact consequences:</p>
+<ul>
+<li><strong>The bulk limit.</strong> For uniform densities, <span class="math inline">$\beta\mathcal F_{\ex}/V$</span> is the excess free energy density and the bulk <span class="math inline">$c^{(2)}_{ij}(r)$</span> is the bulk direct correlation function. A good functional must give both correctly.</li>
+<li><strong>The test-particle route (Percus).</strong> Fix one particle of species <span class="math inline">$j$</span> at the origin and let it act as the external potential <span class="math inline">$\phi_i=u_{ij}$</span>. The minimizing density is <span class="math inline">$\rho_i(r)=\rho_ig_{ij}(r)$</span>. This gives <span class="math inline">$g$</span> from a functional without the OZ equation; with an approximate functional it generally differs from the <span class="math inline">$g$</span> that the same functional gives through <span class="math inline">$c^{(2)}$</span> and OZ.</li>
+</ul>
+<h2 id="why-hard-spheres-need-a-special-functional">Why hard spheres need a special functional</h2>
+<p>The simplest approximations treat the excess free energy as local or as a function of a smoothed density.</p>
+<p><strong>Local density approximation (LDA).</strong> <span class="math inline">$\beta\mathcal F_{\ex}\approx\int f_{\ex}(\rho(\mathbf r))\,\dd\mathbf r$</span> with <span class="math inline">$f_{\ex}$</span> the bulk excess free energy density. Near a hard wall the density varies on the scale of one diameter, and the LDA fails completely: it gives no layering and can predict local packing fractions above close packing.</p>
+<p><strong>Weighted density approximations.</strong> Tarazona (1985) and Curtin and Ashcroft (1985) evaluated the bulk excess free energy per particle at a smoothed density <span class="math inline">$\bar\rho(\mathbf r)=\int\rho(\mathbf r&#x27;)w(|\mathbf r-\mathbf r&#x27;|;\bar\rho)\,\dd\mathbf r&#x27;$</span>, with the weight chosen so that the functional reproduces the bulk <span class="math inline">$c^{(2)}$</span>. These describe layering and freezing qualitatively, but the weight must be constructed numerically and the generalization to mixtures is awkward.</p>
+<p>FMT replaces a single density-dependent weight by several fixed weights, derived from the geometry of one sphere, and gets mixtures for free.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../fmt/index.html">Previous · Fundamental measure theory</a><a rel="next" href="../fmt/geometry.html">Next · The geometry of hard spheres</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../oz/ornstein-zernike.html">The Ornstein-Zernike equation</a></li><li><a href="../foundations/distribution-functions.html">Distribution functions</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../fmt/geometry.html">The geometry of hard spheres</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

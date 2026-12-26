@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Structure factor and transforms | Liquid State Theory</title>
+  <meta name="description" content="The static structure factor, radial Fourier transforms and the one-dimensional representation behind Baxter&#x27;s method.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html" aria-current="page">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Foundations</div>
+        <h1>Structure factor and transforms</h1>
+        <p>The static structure factor, radial Fourier transforms and the one-dimensional representation behind Baxter&#x27;s method.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#static-structure-factor">Static structure factor</a></li><li class="h2"><a href="#radial-fourier-transforms">Radial Fourier transforms</a></li><li class="h2"><a href="#the-one-dimensional-representation">The one-dimensional representation</a></li></ul></nav><article class="prose"><h2 id="static-structure-factor">Static structure factor</h2>
+<p>With <span class="math inline">$\hat\rho_{\mathbf k}=\sum_ae^{-i\mathbf k\cdot\mathbf r_a}$</span>, the static structure factor measured in X-ray or neutron scattering is</p>
+<div class="math block">
+$$S(k)=\frac1N\langle\hat\rho_{\mathbf k}\hat\rho_{-\mathbf k}\rangle=1+\rho\tilde h(k)\qquad(k\neq0).$$
+</div>
+<p>For a mixture, the Ashcroft-Langreth partial structure factors are</p>
+<div class="math block">
+$$\mathcal S_{ij}(k)=\delta_{ij}+\sqrt{\rho_i\rho_j}\,\tilde h_{ij}(k).$$
+</div>
+<p>As <span class="math inline">$k\to0$</span>, <span class="math inline">$S(0)=\rho k_BT\kappa_T$</span>, the <a href="thermodynamic-routes.html#compressibility-route">compressibility route</a>. At large <span class="math inline">$k$</span>, <span class="math inline">$S(k)\to1$</span>, and for hard cores the approach is governed by the contact value: <span class="math inline">$S(k)-1\sim4\pi\rho\sigma\,g(\sigma^+)\cos(k\sigma)/k^2$</span>.</p>
+<h2 id="radial-fourier-transforms">Radial Fourier transforms</h2>
+<p>For a radial function,</p>
+<div class="math block">
+$$\tilde f(k)=\frac{4\pi}{k}\int_0^\infty r\sin(kr)f(r)\,\dd r,
+\qquad
+f(r)=\frac{1}{2\pi^2r}\int_0^\infty k\sin(kr)\tilde f(k)\,\dd k .$$
+</div>
+<p>So <span class="math inline">$r f(r)$</span> and <span class="math inline">$k\tilde f(k)$</span> are sine-transform pairs. Two consequences:</p>
+<ul>
+<li>Small <span class="math inline">$k$</span>: <span class="math inline">$\tilde f(k)=\tilde f(0)-\frac{k^2}{6}\,4\pi\int r^4f\,\dd r+O(k^4)$</span>, from <span class="math inline">$j_0(x)=1-x^2/6+\dots$</span>.</li>
+<li>Large <span class="math inline">$k$</span>: a jump of <span class="math inline">$f$</span> at <span class="math inline">$r=\sigma$</span> produces a <span class="math inline">$\cos(k\sigma)/k^2$</span> tail; a jump in <span class="math inline">$f&#x27;$</span> produces <span class="math inline">$\sin(k\sigma)/k^3$</span>.</li>
+</ul>
+<h2 id="the-one-dimensional-representation">The one-dimensional representation</h2>
+<p>This identity is the starting point of Baxter's method. Define the even function</p>
+<div class="math block">
+$$J(r)=2\pi\int_{|r|}^\infty t\,f(t)\,\dd t ,\qquad\text{so that}\qquad 2\pi r f(r)=-J&#x27;(r)\quad (r&gt;0).$$
+</div>
+<div class="result">
+<p><strong>Radial transform as a one-dimensional transform.</strong></p>
+<div class="math block">
+$$\tilde f(k)=\int_{-\infty}^{\infty}e^{ikr}J(r)\,\dd r .$$
+</div>
+<p>If <span class="math inline">$f(r)=0$</span> for <span class="math inline">$r&gt;R$</span>, then <span class="math inline">$J(r)=0$</span> for <span class="math inline">$|r|&gt;R$</span>.</p>
+</div>
+<details>
+<summary>Derivation</summary>
+<p>Since <span class="math inline">$J$</span> is even, <span class="math inline">$\int_{-\infty}^\infty e^{ikr}J\,\dd r=2\int_0^\infty\cos(kr)J(r)\,\dd r$</span>. Integrate by parts: the boundary term <span class="math inline">$[2\sin(kr)J(r)/k]_0^\infty$</span> vanishes, leaving <span class="math inline">$-\frac2k\int_0^\infty\sin(kr)J&#x27;(r)\,\dd r=\frac{4\pi}{k}\int_0^\infty r\sin(kr)f(r)\,\dd r=\tilde f(k)$</span>.</p>
+</details>
+<p>Thus a three-dimensional convolution of radial functions, <span class="math inline">$\int a(|\mathbf r-\mathbf r&#x27;|)b(r&#x27;)\dd\mathbf r&#x27;$</span>, becomes an ordinary convolution of the corresponding <span class="math inline">$J$</span> functions on the line. A finite-range <span class="math inline">$c(r)$</span> gives a compactly supported <span class="math inline">$J_c$</span>, and <span class="math inline">$1-\rho\tilde c(k)$</span> becomes the Fourier transform of <span class="math inline">$\delta(r)-\rho J_c(r)$</span>, a function on <span class="math inline">$[-R,R]$</span>. This is the setting in which the <a href="../hard-spheres/baxter-factorization.html">Wiener-Hopf factorization</a> works.</p>
+<p>In the multi-Yukawa notes the same function appears as <span class="math inline">$S^B_{ij}(r)$</span>, with <span class="math inline">$2\pi r\,c_{ij}(r)=-\dd S^B_{ij}/\dd r$</span>.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../foundations/thermodynamic-routes.html">Previous · Thermodynamic routes</a><a rel="next" href="../oz/index.html">Next · Ornstein-Zernike</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../foundations/distribution-functions.html">Distribution functions</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../oz/ornstein-zernike.html">The Ornstein-Zernike equation</a></li><li><a href="../hard-spheres/baxter-factorization.html">Baxter factorization</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

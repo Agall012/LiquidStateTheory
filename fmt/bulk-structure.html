@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulk structure from FMT | Liquid State Theory</title>
+  <meta name="description" content="The second functional derivative of the Rosenfeld functional in a uniform fluid is the Percus-Yevick direct correlation function, for any mixture.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html" aria-current="page">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Fundamental measure theory</div>
+        <h1>Bulk structure from FMT</h1>
+        <p>The second functional derivative of the Rosenfeld functional in a uniform fluid is the Percus-Yevick direct correlation function, for any mixture.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#the-second-derivative">The second derivative</a></li><li class="h2"><a href="#comparison-with-percus-yevick">Comparison with Percus-Yevick</a></li><li class="h2"><a href="#why-it-works">Why it works</a></li><li class="h2"><a href="#the-test-particle-route">The test-particle route</a></li></ul></nav><article class="prose"><p>A density functional for a uniform fluid gives the direct correlation function by differentiating twice. For the Rosenfeld functional the result is exactly the Percus-Yevick DCF of <a href="../hard-spheres/py-hard-spheres.html#solution-by-baxter-s-method">Wertheim and Thiele</a> and <a href="../hard-spheres/mixtures.html">Lebowitz</a>. FMT and the Baxter solution are two descriptions of one theory.</p>
+<h2 id="the-second-derivative">The second derivative</h2>
+<p>Since <span class="math inline">$\Phi$</span> depends on the densities only through the <span class="math inline">$n_\alpha$</span>, the chain rule gives, in a uniform fluid,</p>
+<div class="math block">
+$$c_{ij}(|\mathbf r_1-\mathbf r_2|)=-\sum_{\alpha,\beta}\Phi_{\alpha\beta}\int w^{(\alpha)}_i(\mathbf r-\mathbf r_1)\,w^{(\beta)}_j(\mathbf r-\mathbf r_2)\,\dd\mathbf r,
+\qquad \Phi_{\alpha\beta}=\frac{\partial^2\Phi}{\partial n_\alpha\partial n_\beta}\Big|_{\rm bulk}.$$
+</div>
+<p>In Fourier space the convolution becomes a product:</p>
+<div class="result">
+<p><strong>FMT direct correlation function.</strong></p>
+<div class="math block">
+$$\tilde c_{ij}(k)=-\sum_{\alpha,\beta\in\{0,1,2,3\}}\Phi_{\alpha\beta}\,\hat w^{(\alpha)}_i\hat w^{(\beta)}_j
+-\Phi_{V1V2}\big(v^{(1)}_iv^{(2)}_j+v^{(2)}_iv^{(1)}_j\big)-\Phi_{V2V2}\,v^{(2)}_iv^{(2)}_j ,$$
+</div>
+<p>with <span class="math inline">$v^{(2)}_i=4\pi R_i^2j_1(kR_i)$</span>, <span class="math inline">$v^{(1)}_i=R_ij_1(kR_i)$</span>, and in bulk</p>
+<div class="math block">
+$$\Phi_{V1V2}=-\frac{1}{1-n_3},\qquad \Phi_{V2V2}=-\frac{n_2}{4\pi(1-n_3)^2}.$$
+</div>
+</div>
+<p>The scalar second derivatives are elementary; for example <span class="math inline">$\Phi_{03}=1/(1-n_3)$</span>, <span class="math inline">$\Phi_{12}=1/(1-n_3)$</span>, <span class="math inline">$\Phi_{22}=n_2/[4\pi(1-n_3)^2]$</span>, <span class="math inline">$\Phi_{33}=n_0/(1-n_3)^2+2n_1n_2/(1-n_3)^3+n_2^3/[4\pi(1-n_3)^4]$</span>.</p>
+<h2 id="comparison-with-percus-yevick">Comparison with Percus-Yevick</h2>
+<p>Because every weight vanishes beyond <span class="math inline">$R_i$</span>, <span class="math inline">$c_{ij}(r)$</span> vanishes for <span class="math inline">$r&gt;R_i+R_j=\sigma_{ij}$</span>. That is already the PY structure. The remarkable fact is that the core part agrees too.</p>
+<div class="result">
+<p><strong>Rosenfeld's theorem.</strong> For any additive hard-sphere mixture at any density, the FMT <span class="math inline">$c_{ij}(r)$</span> above equals the PY <span class="math inline">$c_{ij}(r)$</span>. For one component it is the cubic</p>
+<div class="math block">
+$$c(r)=-\lambda_1-6\eta\lambda_2\frac{r}{\sigma}-\frac{\eta\lambda_1}{2}\Big(\frac r\sigma\Big)^3\qquad(r&lt;\sigma).$$
+</div>
+</div>
+<p><strong>Checks.</strong> The FMT <span class="math inline">$\tilde c(k)$</span> has been compared numerically with the transform of the PY cubic for one component at <span class="math inline">$\eta=0.35$</span>, and with <span class="math inline">$I-\mathcal Q\mathcal Q^\dagger$</span> built from the <a href="../hard-spheres/mixtures.html#the-core-forces-a-quadratic">oriented Baxter factor</a> for a binary mixture with diameter ratio <span class="math inline">$1.6$</span>; they agree to machine precision at all wavevectors tried. Setting the coefficient of <span class="math inline">$n_2\,\mathbf n_{V2}^2$</span> to zero instead of <span class="math inline">$-3$</span> changes <span class="math inline">$\tilde c(k)$</span> visibly (by about <span class="math inline">$2\%$</span> at <span class="math inline">$k\sigma=2$</span> and by an order of magnitude at <span class="math inline">$k\sigma=5.5$</span>), which is how that coefficient is fixed.</p>
+<h2 id="why-it-works">Why it works</h2>
+<p>The PY DCF of hard spheres is a low-order polynomial in <span class="math inline">$r$</span> in the core, and the <a href="../hard-spheres/mixtures.html#the-finite-rank-structure">Baxter factor</a> has rank two. Both facts say that the PY structure is built from a small number of separable pieces, one function of each species multiplied together. FMT makes the pieces explicit: they are the weights of each sphere, and the coefficients that multiply them are the second derivatives of <span class="math inline">$\Phi$</span>.</p>
+<p>This also explains a limitation. Any functional with this structure gives PY-like structure in the bulk. Improving the bulk equation of state, as the <a href="refinements.html#the-white-bear-functionals">White Bear functional</a> does, slightly changes <span class="math inline">$c(r)$</span> away from PY.</p>
+<h2 id="the-test-particle-route">The test-particle route</h2>
+<p>Fixing one sphere at the origin and minimizing the functional gives <span class="math inline">$g(r)$</span> directly. For FMT this test-particle <span class="math inline">$g(r)$</span> is generally closer to simulation than PY near contact, especially with the White Bear functional. It differs from the <span class="math inline">$g(r)$</span> obtained from the FMT <span class="math inline">$c(r)$</span> through OZ, which is just the PY <span class="math inline">$g(r)$</span>; the difference measures the inconsistency of the functional, as discussed for closures on the <a href="../closures/consistency.html">consistency page</a>.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../fmt/rosenfeld-functional.html">Previous · The Rosenfeld functional</a><a rel="next" href="../fmt/inhomogeneous-fluids.html">Next · Fluids at walls and in pores</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../fmt/rosenfeld-functional.html">The Rosenfeld functional</a></li><li><a href="../hard-spheres/py-hard-spheres.html">PY hard spheres (Wertheim-Thiele)</a></li><li><a href="../hard-spheres/mixtures.html">Hard-sphere mixtures</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

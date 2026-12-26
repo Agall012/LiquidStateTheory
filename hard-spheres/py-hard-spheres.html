@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PY hard spheres (Wertheim-Thiele) | Liquid State Theory</title>
+  <meta name="description" content="The Wertheim-Thiele solution by Baxter&#x27;s method in four steps, the shell expansion, and the three equations of state.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html" aria-current="page">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Hard spheres and Baxter</div>
+        <h1>PY hard spheres (Wertheim-Thiele)</h1>
+        <p>The Wertheim-Thiele solution by Baxter&#x27;s method in four steps, the shell expansion, and the three equations of state.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#solution-by-baxter-s-method">Solution by Baxter&#x27;s method</a></li><li class="h2"><a href="#wertheim-s-laplace-transform-solution">Wertheim&#x27;s Laplace-transform solution</a></li><li class="h2"><a href="#equations-of-state">Equations of state</a></li><li class="h2"><a href="#accuracy-of-the-structure">Accuracy of the structure</a></li></ul></nav><article class="prose"><p>The PY equation for hard spheres was solved independently by Wertheim (1963) and Thiele (1963). Take <span class="math inline">$\sigma=1$</span> where convenient and <span class="math inline">$\eta=\pi\rho\sigma^3/6$</span>.</p>
+<h2 id="solution-by-baxter-s-method">Solution by Baxter's method</h2>
+<p>The PY conditions are <span class="math inline">$h=-1$</span> for <span class="math inline">$r&lt;\sigma$</span> and <span class="math inline">$c=0$</span> for <span class="math inline">$r&gt;\sigma$</span>, so <span class="math inline">$R=\sigma$</span>.</p>
+<p><strong>Step 1: the core fixes the shape of <span class="math inline">$q$</span>.</strong> For <span class="math inline">$0&lt;r&lt;\sigma$</span> and <span class="math inline">$0&lt;t&lt;\sigma$</span>, <span class="math inline">$|r-t|&lt;\sigma$</span>, so <span class="math inline">$h(|r-t|)=-1$</span> everywhere in the integral of the <a href="baxter-factorization.html#the-second-baxter-equation">second Baxter equation</a>:</p>
+<div class="math block">
+$$-2\pi r=-q&#x27;(r)-2\pi\rho\,(r\mu_0-\mu_1)\quad\Longrightarrow\quad q&#x27;(r)=a\,r+b,\qquad a=2\pi(1-\rho\mu_0),\ b=2\pi\rho\mu_1 .$$
+</div>
+<p>With <span class="math inline">$q(\sigma)=0$</span> (since <span class="math inline">$c=0$</span> outside, <span class="math inline">$q$</span> is continuous at <span class="math inline">$\sigma$</span>):</p>
+<div class="math block">
+$$q(r)=\tfrac{a}{2}(r^2-\sigma^2)+b\,(r-\sigma),\qquad 0\le r\le\sigma .$$
+</div>
+<p><strong>Step 2: self-consistency of the moments.</strong> Compute <span class="math inline">$\mu_0=\int_0^\sigma q=-\frac{a\sigma^3}{3}-\frac{b\sigma^2}{2}$</span> and <span class="math inline">$\mu_1=\int_0^\sigma tq=-\frac{a\sigma^4}{8}-\frac{b\sigma^3}{6}$</span>, and insert them in the definitions of <span class="math inline">$a,b$</span>. With <span class="math inline">$2\pi\rho\sigma^3=12\eta$</span> this is a linear system whose solution is</p>
+<div class="result">
+<p><strong>Baxter coefficients for PY hard spheres.</strong></p>
+<div class="math block">
+$$a=2\pi\,\frac{1+2\eta}{(1-\eta)^2},\qquad b=-2\pi\,\frac{3\eta\,\sigma}{2(1-\eta)^2}.$$
+</div>
+<p>In Baxter's normalization (<span class="math inline">$Q=q/2\pi$</span>) these are the familiar <span class="math inline">$\frac{1+2\eta}{(1-\eta)^2}$</span> and <span class="math inline">$-\frac{3\eta\sigma}{2(1-\eta)^2}$</span>.</p>
+</div>
+<details>
+<summary>Derivation of the coefficients</summary>
+<p>The <span class="math inline">$b$</span> equation reads <span class="math inline">$b=2\pi\rho\mu_1=-\frac{12\eta}{8}\sigma a-2\eta b$</span>, so <span class="math inline">$b=-\frac{3\eta\sigma}{2(1+2\eta)}a$</span>. The <span class="math inline">$a$</span> equation reads <span class="math inline">$a=2\pi+4\eta a+6\eta\frac{b}{\sigma}$</span>. Substituting, <span class="math inline">$a\big[(1-4\eta)+\frac{9\eta^2}{1+2\eta}\big]=2\pi$</span>. The bracket is <span class="math inline">$\frac{(1-\eta)^2}{1+2\eta}$</span>.</p>
+</details>
+<p><strong>Step 3: contact value.</strong> The integral term of the second equation is continuous at <span class="math inline">$r=\sigma$</span>, and <span class="math inline">$h$</span> jumps from <span class="math inline">$-1$</span> to <span class="math inline">$h(\sigma^+)$</span>:</p>
+<div class="math block">
+$$2\pi\sigma\,g(\sigma^+)=q&#x27;(\sigma^-)=a\sigma+b\quad\Longrightarrow\quad g(\sigma^+)=\frac{1+\eta/2}{(1-\eta)^2}.$$
+</div>
+<p><strong>Step 4: the direct correlation function.</strong> Insert <span class="math inline">$q$</span> in the <a href="baxter-factorization.html#the-first-baxter-equation">first Baxter equation</a> for <span class="math inline">$0&lt;r&lt;\sigma$</span>:</p>
+<div class="result">
+<p><strong>PY hard-sphere DCF.</strong></p>
+<div class="math block">
+$$c(r)=-\lambda_1-6\eta\lambda_2\,\frac{r}{\sigma}-\frac{\eta\lambda_1}{2}\Big(\frac{r}{\sigma}\Big)^3\quad(r&lt;\sigma),\qquad c(r)=0\quad(r&gt;\sigma),$$
+</div>
+<div class="math block">
+$$\lambda_1=\frac{(1+2\eta)^2}{(1-\eta)^4},\qquad \lambda_2=-\frac{(1+\eta/2)^2}{(1-\eta)^4}.$$
+</div>
+<p>A cubic polynomial in the core. Note <span class="math inline">$c(0)=-\lambda_1$</span> and <span class="math inline">$c(\sigma^-)=-g(\sigma^+)$</span>: in PY, <span class="math inline">$c=-y$</span> inside the core, and <span class="math inline">$y$</span> is continuous.</p>
+</div>
+<h2 id="wertheim-s-laplace-transform-solution">Wertheim's Laplace-transform solution</h2>
+<p>Wertheim worked with <span class="math inline">$G(s)=\int_0^\infty e^{-sx}\,x\,g(x)\,\dd x$</span> (<span class="math inline">$\sigma=1$</span>). PY makes <span class="math inline">$G$</span> a ratio of polynomials and exponentials:</p>
+<div class="math block">
+$$G(s)=\frac{s\,L(s)}{12\eta\big[L(s)+S(s)e^{s}\big]},$$
+</div>
+<div class="math block">
+$$L(s)=12\eta\big[(1+\tfrac{\eta}{2})s+1+2\eta\big],\qquad
+S(s)=(1-\eta)^2s^3+6\eta(1-\eta)s^2+18\eta^2s-12\eta(1+2\eta).$$
+</div>
+<p>Two checks: as <span class="math inline">$s\to\infty$</span>, <span class="math inline">$G\simeq\frac{1+\eta/2}{(1-\eta)^2}\frac{e^{-s}}{s}$</span>, which is the contact value; and expanding the denominator in powers of <span class="math inline">$e^{-s}$</span>,</p>
+<div class="math block">
+$$G(s)=\frac{s}{12\eta}\sum_{n\ge1}(-1)^{n-1}\Big(\frac{L(s)}{S(s)}\Big)^{n}e^{-ns}
+=\sum_{n\ge1}G_n(s)e^{-ns},$$
+</div>
+<p>each term inverts to a piece of <span class="math inline">$r\,g(r)$</span> that starts at <span class="math inline">$r=n\sigma$</span>. This is the <strong>shell expansion</strong>: <span class="math inline">$g(r)$</span> is given exactly, in finitely many terms, on any finite interval <span class="math inline">$n\sigma&lt;r&lt;(n+1)\sigma$</span>. The same structure, with exponentials from Yukawa tails, appears in the multi-Yukawa RDF reconstruction.</p>
+<p>Wertheim's <span class="math inline">$L$</span> and <span class="math inline">$S$</span> are, up to normalization, the Laplace transform of Baxter's factor: <span class="math inline">$\hat Q(-is)$</span> is a combination of <span class="math inline">$1$</span>, <span class="math inline">$s^{-1},s^{-2},s^{-3}$</span> and <span class="math inline">$e^{-s}$</span> terms.</p>
+<h2 id="equations-of-state">Equations of state</h2>
+<div class="result">
+<p><strong>The three PY routes.</strong></p>
+<div class="math block">
+$$Z_v=\frac{\beta P}{\rho}=1+4\eta\,g(\sigma^+)=\frac{1+2\eta+3\eta^2}{(1-\eta)^2},
+\qquad
+Z_c=\frac{1+\eta+\eta^2}{(1-\eta)^3}.$$
+</div>
+<p>The energy route is undefined for hard spheres (<span class="math inline">$u\,g=0$</span> everywhere).</p>
+</div>
+<p>The compressibility result comes from <span class="math inline">$\partial(\beta P)/\partial\rho=1-\rho\tilde c(0)=\hat Q(0)^2=(a/2\pi)^2=\lambda_1$</span>, integrated in density. Their expansions,</p>
+<div class="math block">
+$$Z_v=1+4\eta+10\eta^2+16\eta^3+22\eta^4+\cdots,\qquad Z_c=1+4\eta+10\eta^2+19\eta^3+31\eta^4+\cdots,$$
+</div>
+<p>bracket the exact <span class="math inline">$18.365\eta^3$</span> and <span class="math inline">$28.224\eta^4$</span>.</p>
+<p><strong>Carnahan-Starling (1969).</strong> The combination <span class="math inline">$Z_{\rm CS}=\frac23Z_c+\frac13Z_v=\frac{1+\eta+\eta^2-\eta^3}{(1-\eta)^3}$</span> has virial coefficients <span class="math inline">$n^2+3n$</span> (<span class="math inline">$4,10,18,28,40,\dots$</span>), close to the exact ones, and matches simulation to within a fraction of a percent up to the freezing density <span class="math inline">$\eta\approx0.494$</span>. The corresponding contact value is <span class="math inline">$g_{\rm CS}(\sigma^+)=\frac{1-\eta/2}{(1-\eta)^3}$</span>.</p>
+<p><strong>Free energy.</strong> Integrating <span class="math inline">$Z-1$</span> over <span class="math inline">$\eta/\eta&#x27;$</span>, the CS excess free energy per particle is <span class="math inline">$\beta F_{\ex}/N=\frac{4\eta-3\eta^2}{(1-\eta)^2}$</span>.</p>
+<h2 id="accuracy-of-the-structure">Accuracy of the structure</h2>
+<p>PY <span class="math inline">$g(r)$</span> is accurate to a few percent up to <span class="math inline">$\eta\approx0.45$</span>. Its contact value is too low and its oscillations are slightly out of phase at large <span class="math inline">$r$</span>. Verlet and Weis (1972) corrected both with an effective packing fraction <span class="math inline">$\eta_w=\eta-\eta^2/16$</span> and a short-ranged contact correction tuned to CS. For analytic theory the PY result is used as is, because it is the reference that keeps the MSA solvable.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../hard-spheres/baxter-factorization.html">Previous · Baxter factorization</a><a rel="next" href="../hard-spheres/mixtures.html">Next · Hard-sphere mixtures</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../closures/percus-yevick.html">Percus-Yevick</a></li><li><a href="../hard-spheres/baxter-factorization.html">Baxter factorization</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../hard-spheres/mixtures.html">Hard-sphere mixtures</a></li><li><a href="../hard-spheres/sticky-spheres.html">Sticky hard spheres</a></li><li><a href="../yukawa/yukawa-msa.html">Hard-core Yukawa fluid</a></li><li><a href="../beyond/perturbation-theory.html">Perturbation theory</a></li><li><a href="../fmt/bulk-structure.html">Bulk structure from FMT</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

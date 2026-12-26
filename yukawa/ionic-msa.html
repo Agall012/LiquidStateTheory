@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ionic MSA and the primitive model | Liquid State Theory</title>
+  <meta name="description" content="The primitive model of electrolytes in the MSA: the scaling parameter Gamma, screened charges and the Debye-Hueckel limit.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html" aria-current="page">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Yukawa and ionic MSA</div>
+        <h1>Ionic MSA and the primitive model</h1>
+        <p>The primitive model of electrolytes in the MSA: the scaling parameter Gamma, screened charges and the Debye-Hueckel limit.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#the-primitive-model">The primitive model</a></li><li class="h2"><a href="#restricted-primitive-model">Restricted primitive model</a></li><li class="h3"><a href="#the-variational-structure">The variational structure</a></li><li class="h2"><a href="#general-primitive-model">General primitive model</a></li><li class="h2"><a href="#structure">Structure</a></li></ul></nav><article class="prose"><h2 id="the-primitive-model">The primitive model</h2>
+<p>Ions are charged hard spheres in a dielectric continuum:</p>
+<div class="math block">
+$$\beta u_{ij}(r)=\infty\quad(r&lt;\sigma_{ij}),\qquad \beta u_{ij}(r)=\frac{\ell_BZ_iZ_j}{r}\quad(r\ge\sigma_{ij}),\qquad \sum_i\rho_iZ_i=0 .$$
+</div>
+<p>The <strong>restricted primitive model</strong> (RPM) has two species of equal size and charges <span class="math inline">$\pm Z$</span>. In the <a href="../conventions.html#yukawa-interactions">Yukawa convention</a> this is <span class="math inline">$K=-\ell_B$</span>, <span class="math inline">$d_i=Z_i$</span> and <span class="math inline">$z\to0$</span>. The MSA was solved for the RPM by Waisman and Lebowitz (1970, 1972) and for the general primitive model by Blum (1975).</p>
+<p>The Coulomb limit of the Yukawa solution is singular term by term, because <span class="math inline">$\int r\,e^{-zr}\,\dd r$</span> and the tail moments diverge as <span class="math inline">$z\to0$</span>. Electroneutrality removes the divergences. It is cleaner to take <span class="math inline">$z\to0$</span> only after the equations have been arranged in screened variables, which is what the scaling parameter <span class="math inline">$\Gamma$</span> achieves.</p>
+<h2 id="restricted-primitive-model">Restricted primitive model</h2>
+<p>With total ion density <span class="math inline">$\rho$</span> and <span class="math inline">$\kappa^2=4\pi\ell_B\rho Z^2$</span>:</p>
+<div class="result">
+<p><strong>RPM in the MSA.</strong></p>
+<div class="math block">
+$$2\Gamma(1+\Gamma\sigma)=\kappa\quad\Longleftrightarrow\quad 2\Gamma\sigma=\sqrt{1+2\kappa\sigma}-1,$$
+</div>
+<div class="math block">
+$$\frac{\beta\Delta U}{V}=-\frac{\kappa^2}{4\pi}\,\frac{\Gamma}{1+\Gamma\sigma},\qquad
+\frac{\beta\Delta F}{V}=\frac{\beta\Delta U}{V}+\frac{\Gamma^3}{3\pi},\qquad
+\beta\Delta P=-\frac{\Gamma^3}{3\pi},\qquad
+\ln\gamma_\pm=-\frac{\ell_BZ^2\,\Gamma}{1+\Gamma\sigma}.$$
+</div>
+<p><span class="math inline">$\Delta$</span> denotes the electrostatic part, added to the PY (or Carnahan-Starling) hard-sphere reference.</p>
+</div>
+<p><strong>Debye-Hückel limit.</strong> As <span class="math inline">$\sigma\to0$</span>, <span class="math inline">$\Gamma\to\kappa/2$</span>, and <span class="math inline">$\beta\Delta U/V\to-\kappa^3/8\pi$</span>, <span class="math inline">$\beta\Delta F/V\to-\kappa^3/12\pi$</span>, the Debye-Hückel limiting laws. For finite <span class="math inline">$\sigma$</span>, <span class="math inline">$2\Gamma$</span> replaces <span class="math inline">$\kappa$</span>: the MSA screening length is shorter than the Debye length, and <span class="math inline">$1/(1+\Gamma\sigma)$</span> replaces the Debye-Hückel factor <span class="math inline">$1/(1+\kappa\sigma)$</span>.</p>
+<h3 id="the-variational-structure">The variational structure</h3>
+<p>Regard <span class="math inline">$\beta\Delta F/V$</span> as a function of <span class="math inline">$\Gamma$</span> at fixed density:</p>
+<div class="math block">
+$$\mathcal F(\Gamma)=-\frac{\kappa^2}{4\pi}\frac{\Gamma}{1+\Gamma\sigma}+\frac{\Gamma^3}{3\pi},\qquad
+\frac{\partial\mathcal F}{\partial\Gamma}=-\frac{\kappa^2}{4\pi(1+\Gamma\sigma)^2}+\frac{\Gamma^2}{\pi}=0
+\iff 4\Gamma^2(1+\Gamma\sigma)^2=\kappa^2 .$$
+</div>
+<p>So the <span class="math inline">$\Gamma$</span> equation is the stationarity condition of the free energy (Blum and Rosenfeld 1991). Every thermodynamic derivative can therefore be taken at <strong>fixed</strong> <span class="math inline">$\Gamma$</span>. For example, <span class="math inline">$\beta\mu^{\ex}=\partial\mathcal F/\partial\rho|_\Gamma$</span> gives <span class="math inline">$\ln\gamma_\pm$</span> in one line, since only <span class="math inline">$\kappa^2\propto\rho$</span> depends on density.</p>
+<h2 id="general-primitive-model">General primitive model</h2>
+<p>For unequal sizes the hard cores couple to the charges through one extra parameter <span class="math inline">$P_n$</span>. With <span class="math inline">$\Delta_0=1-\frac\pi6\zeta_3$</span>:</p>
+<div class="result">
+<p><strong>Blum's solution (1975).</strong></p>
+<div class="math block">
+$$\Omega=1+\frac{\pi}{2\Delta_0}\sum_k\frac{\rho_k\sigma_k^3}{1+\Gamma\sigma_k},\qquad
+P_n=\frac1\Omega\sum_k\frac{\rho_k\sigma_kZ_k}{1+\Gamma\sigma_k},$$
+</div>
+<div class="math block">
+$$\Gamma^2=\pi\ell_B\sum_i\rho_i\left[\frac{Z_i-\frac{\pi}{2\Delta_0}\sigma_i^2P_n}{1+\Gamma\sigma_i}\right]^2,$$
+</div>
+<div class="math block">
+$$\frac{\beta\Delta U}{V}=-\ell_B\left[\Gamma\sum_i\frac{\rho_iZ_i^2}{1+\Gamma\sigma_i}+\frac{\pi}{2\Delta_0}\,\Omega\,P_n^2\right],\qquad
+\frac{\beta\Delta F}{V}=\frac{\beta\Delta U}{V}+\frac{\Gamma^3}{3\pi},$$
+</div>
+<div class="math block">
+$$\beta\Delta P=-\frac{\Gamma^3}{3\pi}-\frac{2\ell_B}{\pi}\left(\frac{\pi P_n}{2\Delta_0}\right)^2 .$$
+</div>
+<p>For equal sizes <span class="math inline">$P_n=0$</span> by electroneutrality, and the RPM is recovered.</p>
+</div>
+<p>The combination <span class="math inline">$(Z_i-\frac{\pi}{2\Delta_0}\sigma_i^2P_n)/(1+\Gamma\sigma_i)$</span> is the <strong>screened charge</strong> of species <span class="math inline">$i$</span>: its bare charge, corrected for the charge displaced by its own excluded volume (<span class="math inline">$P_n$</span> term), and screened by the ion cloud (<span class="math inline">$1+\Gamma\sigma_i$</span>). The <span class="math inline">$\Gamma$</span> equation says that <span class="math inline">$\Gamma^2$</span> is <span class="math inline">$\pi\ell_B$</span> times the density-weighted sum of squared screened charges.</p>
+<details>
+<summary>Checks</summary>
+<p>The free energy above is stationary in <span class="math inline">$\Gamma$</span> at the solution of the <span class="math inline">$\Gamma$</span> equation, with <span class="math inline">$\Omega$</span> and <span class="math inline">$P_n$</span> treated as explicit functions of <span class="math inline">$\Gamma$</span>. The pressure formula agrees with <span class="math inline">$\beta P=\sum_i\rho_i\beta\mu_i-\beta F/V$</span> computed from that free energy at fixed <span class="math inline">$\Gamma$</span>. Both statements have been checked numerically for an asymmetric 2:1 electrolyte.</p>
+</details>
+<h2 id="structure">Structure</h2>
+<p>The MSA contact values are</p>
+<div class="math block">
+$$g_{ij}(\sigma_{ij}^+)=g^{\HS}_{ij}(\sigma_{ij}^+)-\frac{\ell_B}{\sigma_{ij}}\,X_iX_j,\qquad
+X_i=\frac{Z_i-\frac{\pi}{2\Delta_0}\sigma_i^2P_n}{1+\Gamma\sigma_i},$$
+</div>
+<p>the product of the two screened charges divided by the contact distance. For like ions at strong coupling the MSA contact value becomes negative, a known failure of the linear closure.</p>
+<p>For the RPM the electrostatic part of the core DCF is a simple polynomial (Waisman and Lebowitz):</p>
+<div class="math block">
+$$c^{\rm el}_{ij}(r)=-\ell_BZ_iZ_j\,\frac{2\Gamma+\Gamma^2r}{(1+\Gamma\sigma)^2}\quad(r&lt;\sigma),\qquad c^{\rm el}_{ij}(r)=-\frac{\ell_BZ_iZ_j}{r}\quad(r\ge\sigma),$$
+</div>
+<p>to be added to the PY hard-sphere DCF. Using <span class="math inline">$2\Gamma\sigma+\Gamma^2\sigma^2=(1+\Gamma\sigma)^2-1$</span>, its jump at contact is <span class="math inline">$c^{\rm el}(\sigma^+)-c^{\rm el}(\sigma^-)=-\ell_BZ_iZ_j/[\sigma(1+\Gamma\sigma)^2]=-\ell_BX_iX_j/\sigma$</span>, exactly the electrostatic part of the contact value. This is required because <span class="math inline">$\gamma=h-c$</span> is continuous, so <span class="math inline">$c$</span> and <span class="math inline">$h$</span> jump by the same amount.</p>
+<p>The MSA also satisfies the Stillinger-Lovett second-moment condition exactly, because <span class="math inline">$c=-\beta u$</span> at large <span class="math inline">$r$</span> guarantees perfect screening.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../yukawa/yukawa-msa.html">Previous · Hard-core Yukawa fluid</a><a rel="next" href="../yukawa/multi-yukawa.html">Next · Multi-Yukawa MSA for mixtures</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../closures/msa.html">Mean spherical approximation</a></li><li><a href="../yukawa/yukawa-msa.html">Hard-core Yukawa fluid</a></li><li><a href="../hard-spheres/mixtures.html">Hard-sphere mixtures</a></li><li><a href="../closures/hnc.html">Hypernetted chain</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../yukawa/multi-yukawa.html">Multi-Yukawa MSA for mixtures</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

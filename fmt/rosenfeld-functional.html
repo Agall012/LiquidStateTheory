@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Rosenfeld functional | Liquid State Theory</title>
+  <meta name="description" content="Constructing the fundamental measure free energy from the exact low-density limit, dimensional analysis and scaled particle theory.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html" aria-current="page">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Fundamental measure theory</div>
+        <h1>The Rosenfeld functional</h1>
+        <p>Constructing the fundamental measure free energy from the exact low-density limit, dimensional analysis and scaled particle theory.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#three-requirements">Three requirements</a></li><li class="h2"><a href="#solving-the-scaled-particle-condition">Solving the scaled-particle condition</a></li><li class="h2"><a href="#the-vector-terms">The vector terms</a></li><li class="h2"><a href="#bulk-thermodynamics">Bulk thermodynamics</a></li></ul></nav><article class="prose"><p>Rosenfeld (1989) assumed that the excess free energy is local in the weighted densities, <span class="math inline">$\beta\mathcal F_{\ex}=\int\Phi(\{n_\alpha(\mathbf r)\})\,\dd\mathbf r$</span>, and found <span class="math inline">$\Phi$</span> from three requirements. The construction is short and every step can be checked.</p>
+<h2 id="three-requirements">Three requirements</h2>
+<ol>
+<li>
+<p><strong>Exact low-density limit.</strong> By the <a href="geometry.html#deconvolution-of-the-mayer-function">deconvolution of the Mayer function</a>, <span class="math inline">$\Phi\to n_0n_3+n_1n_2-\mathbf n_{V1}\cdot\mathbf n_{V2}$</span> as the densities go to zero.</p>
+</li>
+<li>
+<p><strong>Dimensions.</strong> <span class="math inline">$\Phi$</span> is a free energy density in units of <span class="math inline">$k_BT$</span>, so it has dimensions of inverse volume. Since <span class="math inline">$n_3$</span> is dimensionless and <span class="math inline">$n_2,n_1,n_0$</span> have dimensions <span class="math inline">$L^{-1},L^{-2},L^{-3}$</span>, the only scalar combinations allowed are</p>
+<div class="math block">
+$$\Phi=f_1(n_3)\,n_0+f_2(n_3)\,n_1n_2+f_3(n_3)\,n_2^3 ,$$
+</div>
+<p>plus vector terms of the same dimensions.</p>
+</li>
+<li>
+<p><strong>Scaled particle theory.</strong> The excess chemical potential of a test sphere of radius <span class="math inline">$R$</span> is <span class="math inline">$\beta\mu^{\ex}(R)=\sum_\alpha\frac{\partial\Phi}{\partial n_\alpha}\,\xi_\alpha(R)$</span>, with <span class="math inline">$\xi_\alpha=1,R,4\pi R^2,\frac43\pi R^3$</span> the integrals of its weights. As <span class="math inline">$R\to\infty$</span>, inserting the sphere costs the work <span class="math inline">$PV$</span> against the bulk pressure, so</p>
+<div class="math block">
+$$\frac{\partial\Phi}{\partial n_3}=\beta P .$$
+</div>
+</li>
+</ol>
+<h2 id="solving-the-scaled-particle-condition">Solving the scaled-particle condition</h2>
+<p>In a uniform fluid the pressure is <span class="math inline">$\beta P=n_0+\sum_\alpha n_\alpha\,\partial\Phi/\partial n_\alpha-\Phi$</span>, so the third requirement is a differential equation for <span class="math inline">$\Phi$</span>:</p>
+<div class="math block">
+$$\frac{\partial\Phi}{\partial n_3}=n_0-\Phi+\sum_\alpha n_\alpha\frac{\partial\Phi}{\partial n_\alpha}.$$
+</div>
+<p>Inserting the dimensional form and separating the three monomials:</p>
+<div class="math block">
+$$(1-n_3)f_1&#x27;=1,\qquad (1-n_3)f_2&#x27;=f_2,\qquad (1-n_3)f_3&#x27;=2f_3 .$$
+</div>
+<div class="result">
+<p><strong>Solution.</strong></p>
+<div class="math block">
+$$f_1=-\ln(1-n_3),\qquad f_2=\frac{1}{1-n_3},\qquad f_3=\frac{C}{(1-n_3)^2}.$$
+</div>
+<p>The low-density limit fixes the integration constants of <span class="math inline">$f_1$</span> and <span class="math inline">$f_2$</span>. The constant <span class="math inline">$C$</span> is fixed by the exact third virial coefficient: the one-component compressibility factor is <span class="math inline">$Z=1+4\eta+(7+72\pi C)\eta^2+\dots$</span>, and the exact <span class="math inline">$10\eta^2$</span> requires <span class="math inline">$C=1/24\pi$</span>.</p>
+</div>
+<details>
+<summary>Derivation of the bulk pressure</summary>
+<p>For uniform densities, <span class="math inline">$\beta\mathcal F/V=\sum_i\rho_i[\ln\Lambda_i^3\rho_i-1]+\Phi$</span> and each <span class="math inline">$n_\alpha$</span> is linear in the <span class="math inline">$\rho_i$</span>, so <span class="math inline">$\sum_i\rho_i\,\partial n_\alpha/\partial\rho_i=n_\alpha$</span>. Then</p>
+<div class="math block">
+$$\beta P=\sum_i\rho_i\frac{\partial(\beta\mathcal F/V)}{\partial\rho_i}-\frac{\beta\mathcal F}{V}=n_0+\sum_\alpha n_\alpha\frac{\partial\Phi}{\partial n_\alpha}-\Phi .$$
+</div>
+<p>With the solution above this gives</p>
+<div class="math block">
+$$\beta P=\frac{n_0}{1-n_3}+\frac{n_1n_2}{(1-n_3)^2}+\frac{n_2^3}{12\pi(1-n_3)^3},$$
+</div>
+<p>which indeed equals <span class="math inline">$\partial\Phi/\partial n_3$</span>.</p>
+</details>
+<h2 id="the-vector-terms">The vector terms</h2>
+<p>The scalar form gives the correct bulk thermodynamics but the wrong structure. The vector weights restore it:</p>
+<div class="result">
+<p><strong>Rosenfeld functional.</strong></p>
+<div class="math block">
+$$\Phi=-n_0\ln(1-n_3)+\frac{n_1n_2-\mathbf n_{V1}\cdot\mathbf n_{V2}}{1-n_3}+\frac{n_2^3-3n_2\,\mathbf n_{V2}\cdot\mathbf n_{V2}}{24\pi(1-n_3)^2}.$$
+</div>
+</div>
+<ul>
+<li>The term <span class="math inline">$-\mathbf n_{V1}\cdot\mathbf n_{V2}/(1-n_3)$</span> completes the exact low-density limit of requirement 1.</li>
+<li>The coefficient <span class="math inline">$-3$</span> in <span class="math inline">$n_2^3-3n_2\,\mathbf n_{V2}^2$</span> is the one for which the bulk second derivative of <span class="math inline">$\Phi$</span> is the Percus-Yevick direct correlation function at all densities; with any other coefficient the bulk <span class="math inline">$c(r)$</span> is wrong beyond second order in density. This is shown on the <a href="bulk-structure.html">next page</a>.</li>
+</ul>
+<p>Both vector terms vanish in a uniform fluid, so they do not change the bulk thermodynamics.</p>
+<h2 id="bulk-thermodynamics">Bulk thermodynamics</h2>
+<p>With <span class="math inline">$n_0=\zeta_0$</span>, <span class="math inline">$n_1=\frac12\zeta_1$</span>, <span class="math inline">$n_2=\pi\zeta_2$</span> and <span class="math inline">$n_3=\frac\pi6\zeta_3=1-\Delta_0$</span> (notation of the <a href="../conventions.html#hard-spheres-and-mixtures">conventions page</a>):</p>
+<div class="result">
+<p><strong>Bulk limit.</strong></p>
+<div class="math block">
+$$\beta P=\frac{\zeta_0}{\Delta_0}+\frac{\pi\zeta_1\zeta_2}{2\Delta_0^2}+\frac{\pi^2\zeta_2^3}{12\Delta_0^3},$$
+</div>
+<div class="math block">
+$$\beta\mu_i^{\ex}=-\ln\Delta_0+\frac{\pi\zeta_2}{2\Delta_0}\,\sigma_i+\Big[\frac{\pi\zeta_1}{2\Delta_0}+\frac{\pi^2\zeta_2^2}{8\Delta_0^2}\Big]\sigma_i^2+\frac{\pi\beta P}{6}\,\sigma_i^3 .$$
+</div>
+<p>These are the <a href="../hard-spheres/mixtures.html#scaled-particle-theory">PY compressibility and scaled particle</a> results. For one component, <span class="math inline">$Z=(1+\eta+\eta^2)/(1-\eta)^3$</span>.</p>
+</div>
+<p>The chemical potential comes from <span class="math inline">$\beta\mu_i^{\ex}=\sum_\alpha\frac{\partial\Phi}{\partial n_\alpha}\xi_\alpha(R_i)$</span>: the four derivatives multiply the Euler characteristic, mean radius, area and volume of sphere <span class="math inline">$i$</span>. The cubic dependence on <span class="math inline">$\sigma_i$</span> is the scaled-particle result, now derived from a functional that also applies to inhomogeneous fluids.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../fmt/geometry.html">Previous · The geometry of hard spheres</a><a rel="next" href="../fmt/bulk-structure.html">Next · Bulk structure from FMT</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../fmt/geometry.html">The geometry of hard spheres</a></li><li><a href="../hard-spheres/mixtures.html">Hard-sphere mixtures</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../fmt/bulk-structure.html">Bulk structure from FMT</a></li><li><a href="../fmt/inhomogeneous-fluids.html">Fluids at walls and in pores</a></li><li><a href="../fmt/refinements.html">Refinements of FMT</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

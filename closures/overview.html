@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closures and the bridge function | Liquid State Theory</title>
+  <meta name="description" content="The exact closure, a catalogue of approximate ones, and their derivation from functional expansions.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html" aria-current="page">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Closures</div>
+        <h1>Closures and the bridge function</h1>
+        <p>The exact closure, a catalogue of approximate ones, and their derivation from functional expansions.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#the-general-form">The general form</a></li><li class="h2"><a href="#closures-from-functional-expansions">Closures from functional expansions</a></li><li class="h2"><a href="#closures-from-linearization">Closures from linearization</a></li><li class="h2"><a href="#choosing-a-closure">Choosing a closure</a></li></ul></nav><article class="prose"><h2 id="the-general-form">The general form</h2>
+<p>The <a href="../oz/diagrams.html#the-exact-closure-relation">exact closure</a> <span class="math inline">$g=\exp(-\beta u+\gamma+B)$</span>, with <span class="math inline">$\gamma=h-c$</span>, turns every closure into a choice of <span class="math inline">$B$</span> as a functional of <span class="math inline">$\gamma$</span> (or of <span class="math inline">$h$</span> and <span class="math inline">$c$</span>):</p>
+<table>
+<thead>
+<tr>
+<th>Closure</th>
+<th>Bridge function</th>
+<th>Closure relation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hypernetted chain (HNC)</td>
+<td><span class="math inline">$B=0$</span></td>
+<td><span class="math inline">$g=e^{-\beta u+\gamma}$</span>, i.e. <span class="math inline">$c=h-\ln g-\beta u$</span></td>
+</tr>
+<tr>
+<td>Percus-Yevick (PY)</td>
+<td><span class="math inline">$B=\ln(1+\gamma)-\gamma$</span></td>
+<td><span class="math inline">$g=e^{-\beta u}(1+\gamma)$</span>, i.e. <span class="math inline">$c=f\,y=g\,(1-e^{\beta u})$</span></td>
+</tr>
+<tr>
+<td>Mean spherical (MSA)</td>
+<td>not of this form</td>
+<td><span class="math inline">$g=0$</span> in the core, <span class="math inline">$c=-\beta u$</span> outside</td>
+</tr>
+<tr>
+<td>Reference HNC (RHNC)</td>
+<td><span class="math inline">$B=B_{\HS}(r;\sigma_{\rm eff})$</span></td>
+<td><span class="math inline">$g=e^{-\beta u+\gamma+B_{\HS}}$</span></td>
+</tr>
+<tr>
+<td>Martynov-Sarkisov</td>
+<td><span class="math inline">$B=\sqrt{1+2\gamma}-1-\gamma$</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Verlet (modified)</td>
+<td><span class="math inline">$B=-\dfrac{\gamma^2/2}{1+\alpha\gamma}$</span>, <span class="math inline">$\alpha\approx0.8$</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Rogers-Young</td>
+<td>interpolates PY and HNC</td>
+<td><span class="math inline">$g=e^{-\beta u}\Big[1+\dfrac{e^{f(r)\gamma}-1}{f(r)}\Big]$</span>, <span class="math inline">$f=1-e^{-\alpha r}$</span></td>
+</tr>
+<tr>
+<td>Zerah-Hansen (HMSA)</td>
+<td>interpolates HNC and MSA</td>
+<td><span class="math inline">$g=e^{-\beta u_R}\Big[1+\dfrac{e^{f(r)(\gamma-\beta u_A)}-1}{f(r)}\Big]$</span></td>
+</tr>
+</tbody>
+</table>
+<p>Expanding PY's bridge function, <span class="math inline">$B_{\rm PY}=-\gamma^2/2+\gamma^3/3-\dots$</span>, shows that PY is a partial resummation that is negative for positive <span class="math inline">$\gamma$</span>, which is the usual sign of the true bridge function in dense repulsive fluids. HNC overestimates correlations there; PY partly corrects that.</p>
+<h2 id="closures-from-functional-expansions">Closures from functional expansions</h2>
+<p>Percus (1962) derived HNC and PY by a single idea: put one particle at the origin and regard its interaction <span class="math inline">$u(r)$</span> as an external field <span class="math inline">$\phi(\mathbf r)$</span> acting on the others. Then the inhomogeneous density is <span class="math inline">$\rho(\mathbf r)=\rho\,g(r)$</span> and the perturbation is <span class="math inline">$\Delta\rho(\mathbf r)=\rho h(r)$</span>. Start from the <a href="../oz/ornstein-zernike.html#density-functional-derivation">Euler-Lagrange equation</a>,</p>
+<div class="math block">
+$$\ln\rho(\mathbf r)+\beta\phi(\mathbf r)-c^{(1)}(\mathbf r;[\rho])=\ln\rho-c^{(1)}_0 ,$$
+</div>
+<p>the right side being the uniform fluid. Different closures follow from expanding different functionals to first order in <span class="math inline">$\Delta\rho$</span>, using <span class="math inline">$\delta c^{(1)}/\delta\rho=c^{(2)}=c$</span>.</p>
+<div class="result">
+<p><strong>HNC: expand <span class="math inline">$c^{(1)}$</span>.</strong></p>
+<p><span class="math inline">$c^{(1)}(\mathbf r;[\rho])\approx c^{(1)}_0+\int c(|\mathbf r-\mathbf r&#x27;|)\,\Delta\rho(\mathbf r&#x27;)\,\dd\mathbf r&#x27;$</span> gives</p>
+<div class="math block">
+$$\ln g(r)+\beta u(r)=\rho\int c(|\mathbf r-\mathbf r&#x27;|)h(r&#x27;)\,\dd\mathbf r&#x27;=\gamma(r)$$
+</div>
+<p>by OZ. This is the HNC closure.</p>
+</div>
+<div class="result">
+<p><strong>PY: expand <span class="math inline">$e^{c^{(1)}}$</span>.</strong></p>
+<p>The Euler-Lagrange equation says <span class="math inline">$\rho(\mathbf r)e^{\beta\phi(\mathbf r)}\propto e^{c^{(1)}(\mathbf r)}$</span>. Expanding <span class="math inline">$e^{c^{(1)}}$</span> to first order instead,</p>
+<div class="math block">
+$$g(r)e^{\beta u(r)}=y(r)=1+\rho\int c(|\mathbf r-\mathbf r&#x27;|)h(r&#x27;)\,\dd\mathbf r&#x27;=1+\gamma(r).$$
+</div>
+<p>This is the PY closure.</p>
+</div>
+<p>The two closures therefore differ only in which function of <span class="math inline">$c^{(1)}$</span> is assumed linear in the density perturbation. Expanding in other variables (for example <span class="math inline">$\Delta\rho/\rho$</span> in a hard-sphere reference) generates further closures; this is the route to RHNC and to many modern density-functional closures.</p>
+<h2 id="closures-from-linearization">Closures from linearization</h2>
+<p>The MSA is obtained differently. Outside a hard core, expand HNC for small <span class="math inline">$h$</span>: <span class="math inline">$\ln g=\ln(1+h)\approx h$</span>, so <span class="math inline">$c=h-\ln g-\beta u\approx-\beta u$</span>. Inside the core keep the exact condition <span class="math inline">$g=0$</span>. This is developed on the <a href="msa.html">MSA page</a>.</p>
+<h2 id="choosing-a-closure">Choosing a closure</h2>
+<ul>
+<li><strong>Short-ranged repulsion (hard spheres, soft spheres):</strong> PY and its refinements; RHNC and Rogers-Young for quantitative work.</li>
+<li><strong>Long-ranged interactions (Coulomb, dipoles):</strong> HNC, because PY handles long-ranged tails poorly; the MSA for analytic insight.</li>
+<li><strong>Analytic theory:</strong> PY for hard spheres and sticky spheres, and the MSA for Yukawa, Coulomb and dipolar tails, are solvable in closed form by <a href="../hard-spheres/baxter-factorization.html">Baxter's method</a>. This is why they underlie much of analytic liquid state theory and many density functionals.</li>
+</ul>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../closures/index.html">Previous · Closures</a><a rel="next" href="../closures/hnc.html">Next · Hypernetted chain</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../oz/ornstein-zernike.html">The Ornstein-Zernike equation</a></li><li><a href="../oz/diagrams.html">Diagrammatic foundations</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../closures/hnc.html">Hypernetted chain</a></li><li><a href="../closures/percus-yevick.html">Percus-Yevick</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

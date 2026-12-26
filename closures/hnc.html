@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypernetted chain | Liquid State Theory</title>
+  <meta name="description" content="The hypernetted chain closure, its free-energy functional, its closed-form chemical potential and its Debye-Hueckel limit.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html" aria-current="page">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Closures</div>
+        <h1>Hypernetted chain</h1>
+        <p>The hypernetted chain closure, its free-energy functional, its closed-form chemical potential and its Debye-Hueckel limit.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#closure">Closure</a></li><li class="h2"><a href="#variational-formulation">Variational formulation</a></li><li class="h2"><a href="#closed-form-chemical-potential">Closed-form chemical potential</a></li><li class="h2"><a href="#debye-hückel-limit">Debye-Hückel limit</a></li><li class="h2"><a href="#strengths-and-weaknesses">Strengths and weaknesses</a></li></ul></nav><article class="prose"><h2 id="closure">Closure</h2>
+<p>The HNC closure (van Leeuwen, Groeneveld and de Boer 1959; Morita 1958) neglects the bridge function:</p>
+<div class="math block">
+$$g(r)=\exp\big[-\beta u(r)+h(r)-c(r)\big],\qquad c=h-\ln g-\beta u .$$
+</div>
+<p>Two derivations are on the <a href="overview.html">overview page</a>: diagrams (<span class="math inline">$B=0$</span>) and the functional expansion of <span class="math inline">$c^{(1)}$</span>. As <span class="math inline">$r\to\infty$</span> it gives <span class="math inline">$c\to-\beta u$</span> automatically.</p>
+<h2 id="variational-formulation">Variational formulation</h2>
+<p>HNC is the stationarity condition of a free-energy functional of <span class="math inline">$h$</span> alone (Morita and Hiroike 1960):</p>
+<div class="result">
+<p><strong>HNC free-energy functional.</strong></p>
+<div class="math block">
+$$\frac{\beta F_{\ex}}{V}=\frac{\rho^2}{2}\int\Big[g\ln g-h+\beta u\,g-\tfrac12h^2\Big]\dd\mathbf r
++\frac12\int\frac{\dd\mathbf k}{(2\pi)^3}\Big[\rho\tilde h(k)-\ln\big(1+\rho\tilde h(k)\big)\Big].$$
+</div>
+</div>
+<details>
+<summary>Derivation: stationarity gives HNC and OZ</summary>
+<p>Vary <span class="math inline">$h(r)$</span>. The real-space term gives <span class="math inline">$\frac{\rho^2}{2}\,[\ln g+\beta u-h]$</span>. For the <span class="math inline">$k$</span>-space term, <span class="math inline">$\delta\tilde h(k)/\delta h(\mathbf r)=e^{i\mathbf k\cdot\mathbf r}$</span>, so its derivative is</p>
+<div class="math block">
+$$\frac12\int\frac{\dd\mathbf k}{(2\pi)^3}e^{i\mathbf k\cdot\mathbf r}\,\rho\Big[1-\frac{1}{1+\rho\tilde h}\Big]
+=\frac{\rho^2}{2}\int\frac{\dd\mathbf k}{(2\pi)^3}e^{i\mathbf k\cdot\mathbf r}\,\frac{\tilde h}{1+\rho\tilde h}=\frac{\rho^2}{2}\,c(r),$$
+</div>
+<p>where OZ was used to identify <span class="math inline">$\tilde c=\tilde h/(1+\rho\tilde h)$</span>. Stationarity, <span class="math inline">$\ln g+\beta u-h+c=0$</span>, is the HNC closure.</p>
+<p><strong>Low-density check.</strong> With <span class="math inline">$h\approx f$</span> and <span class="math inline">$g\approx e^{-\beta u}$</span>, <span class="math inline">$g\ln g+\beta u g=0$</span>, and the <span class="math inline">$k$</span>-space term is <span class="math inline">$\frac12\cdot\frac{\rho^2}{2}\int f^2$</span>. The total is <span class="math inline">$-\frac{\rho^2}{2}\int f=\rho^2B_2$</span>, the second virial free energy.</p>
+</details>
+<p>Because thermodynamics follows from a stationary functional, the HNC <strong>energy and virial routes are consistent</strong> with each other: differentiating <span class="math inline">$F_{\ex}$</span> with respect to <span class="math inline">$\beta$</span> or to volume at fixed <span class="math inline">$h$</span> (the envelope theorem) gives the energy and virial expressions computed with the HNC <span class="math inline">$g$</span>. The compressibility route remains inconsistent.</p>
+<h2 id="closed-form-chemical-potential">Closed-form chemical potential</h2>
+<p>The Kirkwood charging integral can be done exactly in HNC (Morita 1960):</p>
+<div class="math block">
+$$\beta\mu_i^{\ex}=\sum_j\rho_j\int\Big[\tfrac12h_{ij}^2-c_{ij}-\tfrac12h_{ij}c_{ij}\Big]\dd\mathbf r .$$
+</div>
+<p>This makes HNC convenient for phase equilibria and for solvation free energies.</p>
+<h2 id="debye-hückel-limit">Debye-Hückel limit</h2>
+<p>For point charges, <span class="math inline">$\beta u_{ij}=\ell_BZ_iZ_j/r$</span>, linearize HNC: <span class="math inline">$g\approx1+h$</span>, so <span class="math inline">$c_{ij}\approx-\beta u_{ij}$</span>. Then OZ in Fourier space gives</p>
+<div class="math block">
+$$\tilde c_{ij}=-\frac{4\pi\ell_BZ_iZ_j}{k^2},\qquad
+\tilde h_{ij}=-\frac{4\pi\ell_BZ_iZ_j}{k^2+\kappa^2},\qquad h_{ij}(r)=-\ell_BZ_iZ_j\frac{e^{-\kappa r}}{r},$$
+</div>
+<p>with <span class="math inline">$\kappa^2=4\pi\ell_B\sum_k\rho_kZ_k^2$</span>. This is Debye-Hückel theory. The <a href="msa.html">MSA</a> is this same linearization with the hard core restored exactly, and its <a href="../yukawa/ionic-msa.html">ionic solution</a> reduces to Debye-Hückel as <span class="math inline">$\sigma\to0$</span>.</p>
+<details>
+<summary>Derivation of the Debye-Hückel <span class="math inline">$h$</span></summary>
+<p>The matrix <span class="math inline">$\tilde C=-\frac{4\pi\ell_B}{k^2}\mathbf v\mathbf v^T$</span> with <span class="math inline">$v_i=\sqrt{\rho_i}Z_i$</span> has rank one, so <span class="math inline">$(I-\tilde C)^{-1}=I-\frac{4\pi\ell_B/k^2}{1+4\pi\ell_B|\mathbf v|^2/k^2}\mathbf v\mathbf v^T$</span>. Since <span class="math inline">$\tilde H=(I-\tilde C)^{-1}-I$</span> and <span class="math inline">$4\pi\ell_B|\mathbf v|^2=\kappa^2$</span>, <span class="math inline">$\tilde H=-\frac{4\pi\ell_B}{k^2+\kappa^2}\mathbf v\mathbf v^T$</span>.</p>
+</details>
+<h2 id="strengths-and-weaknesses">Strengths and weaknesses</h2>
+<ul>
+<li>Exact to first order in density for <span class="math inline">$g$</span>; exact through <span class="math inline">$B_3$</span>.</li>
+<li>Good for long-ranged potentials (ionic fluids, plasmas), where it is the standard reference closure.</li>
+<li>For hard spheres it overestimates the first peak and gives a poor equation of state; its virial <span class="math inline">$\eta^3$</span> coefficient is too large.</li>
+<li>HNC solutions may cease to exist inside the spinodal region well before the true critical point (the no-solution boundary).</li>
+</ul>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../closures/overview.html">Previous · Closures and the bridge function</a><a rel="next" href="../closures/percus-yevick.html">Next · Percus-Yevick</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../oz/diagrams.html">Diagrammatic foundations</a></li><li><a href="../closures/overview.html">Closures and the bridge function</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../closures/msa.html">Mean spherical approximation</a></li><li><a href="../closures/consistency.html">Thermodynamic consistency</a></li><li><a href="../yukawa/ionic-msa.html">Ionic MSA and the primitive model</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

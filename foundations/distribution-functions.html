@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distribution functions | Liquid State Theory</title>
+  <meta name="description" content="Reduced densities, the radial distribution function, the cavity function and the Yvon-Born-Green hierarchy.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html" aria-current="page">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Foundations</div>
+        <h1>Distribution functions</h1>
+        <p>Reduced densities, the radial distribution function, the cavity function and the Yvon-Born-Green hierarchy.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#reduced-densities">Reduced densities</a></li><li class="h2"><a href="#functional-generation">Functional generation</a></li><li class="h2"><a href="#fluctuations-and-the-compressibility-sum-rule">Fluctuations and the compressibility sum rule</a></li><li class="h2"><a href="#low-density-expansion">Low-density expansion</a></li><li class="h2"><a href="#the-yvon-born-green-hierarchy">The Yvon-Born-Green hierarchy</a></li></ul></nav><article class="prose"><h2 id="reduced-densities">Reduced densities</h2>
+<p>Consider <span class="math inline">$N$</span> classical particles in volume <span class="math inline">$V$</span> with potential energy <span class="math inline">$U_N(\mathbf r^N)$</span> and configurational integral <span class="math inline">$Z_N=\int e^{-\beta U_N}\,\dd\mathbf r^N$</span>. The <span class="math inline">$n$</span>-particle density is</p>
+<div class="math block">
+$$\rho^{(n)}_N(\mathbf r_1,\dots,\mathbf r_n)=\frac{N!}{(N-n)!}\,\frac{1}{Z_N}\int e^{-\beta U_N(\mathbf r^N)}\,\dd\mathbf r_{n+1}\cdots \dd\mathbf r_N .$$
+</div>
+<p>It is the probability density of finding <em>some</em> particle at <span class="math inline">$\mathbf r_1$</span>, another at <span class="math inline">$\mathbf r_2$</span>, and so on. Its normalization is <span class="math inline">$\int\rho^{(n)}_N\,\dd\mathbf r^n=N!/(N-n)!$</span>.</p>
+<p>In the grand canonical ensemble with activity <span class="math inline">$z=e^{\beta\mu}/\Lambda^3$</span> and grand partition function <span class="math inline">$\Xi=\sum_N z^NZ_N/N!$</span>,</p>
+<div class="math block">
+$$\rho^{(n)}(\mathbf r^n)=\frac{1}{\Xi}\sum_{N\ge n}\frac{z^N}{(N-n)!}\int e^{-\beta U_N}\,\dd\mathbf r_{n+1}\cdots\dd\mathbf r_N ,
+\qquad \int\rho^{(2)}\,\dd\mathbf r_1\dd\mathbf r_2=\langle N(N-1)\rangle .$$
+</div>
+<p>The <span class="math inline">$n$</span>-particle distribution functions are <span class="math inline">$g^{(n)}=\rho^{(n)}/\prod_i\rho^{(1)}(\mathbf r_i)$</span>. For a homogeneous isotropic fluid <span class="math inline">$\rho^{(1)}=\rho$</span> and <span class="math inline">$g^{(2)}(\mathbf r_1,\mathbf r_2)=g(r_{12})$</span>, the <strong>radial distribution function</strong>. With a particle fixed at the origin, <span class="math inline">$\rho g(r)$</span> is the mean density at distance <span class="math inline">$r$</span>.</p>
+<div class="result">
+<p><strong>Definitions used everywhere.</strong></p>
+<div class="math block">
+$$h(r)=g(r)-1,\qquad y(r)=e^{\beta u(r)}g(r),\qquad w(r)=-k_BT\ln g(r).$$
+</div>
+<p>For a mixture, <span class="math inline">$\rho^{(2)}_{ij}(r)=\rho_i\rho_jg_{ij}(r)$</span> and <span class="math inline">$h_{ij}=g_{ij}-1$</span>.</p>
+</div>
+<h2 id="functional-generation">Functional generation</h2>
+<p>Put the fluid in an external potential <span class="math inline">$\phi(\mathbf r)$</span> and define <span class="math inline">$\psi(\mathbf r)=\beta\mu-\beta\phi(\mathbf r)$</span>. Then <span class="math inline">$\ln\Xi$</span> generates the densities:</p>
+<div class="math block">
+$$\rho^{(1)}(\mathbf r)=\frac{\delta\ln\Xi}{\delta\psi(\mathbf r)},\qquad
+\frac{\delta\rho^{(1)}(\mathbf r_1)}{\delta\psi(\mathbf r_2)}=\rho^{(2)}(\mathbf r_1,\mathbf r_2)-\rho^{(1)}(\mathbf r_1)\rho^{(1)}(\mathbf r_2)+\delta(\mathbf r_1-\mathbf r_2)\rho^{(1)}(\mathbf r_1).$$
+</div>
+<details>
+<summary>Derivation</summary>
+<p>Write <span class="math inline">$\Xi=\sum_N\frac{1}{N!\Lambda^{3N}}\int\exp\big[\sum_{a=1}^N\psi(\mathbf r_a)-\beta U_N\big]\dd\mathbf r^N$</span>. The derivative with respect to <span class="math inline">$\psi(\mathbf r)$</span> brings down <span class="math inline">$\sum_a\delta(\mathbf r-\mathbf r_a)$</span>, the microscopic density <span class="math inline">$\hat\rho(\mathbf r)$</span>, so <span class="math inline">$\delta\ln\Xi/\delta\psi=\langle\hat\rho(\mathbf r)\rangle=\rho^{(1)}$</span>. A second derivative gives the connected correlation <span class="math inline">$\langle\hat\rho(\mathbf r_1)\hat\rho(\mathbf r_2)\rangle-\langle\hat\rho(\mathbf r_1)\rangle\langle\hat\rho(\mathbf r_2)\rangle$</span>. Splitting <span class="math inline">$\langle\hat\rho\hat\rho\rangle$</span> into <span class="math inline">$a\ne b$</span> terms (<span class="math inline">$\rho^{(2)}$</span>) and <span class="math inline">$a=b$</span> terms (<span class="math inline">$\delta(\mathbf r_1-\mathbf r_2)\rho^{(1)}$</span>) gives the result.</p>
+</details>
+<p>For the homogeneous fluid the second derivative is <span class="math inline">$\rho\,\delta(\mathbf r_{12})+\rho^2h(r_{12})$</span>. This density-response function is the starting point of the <a href="../oz/ornstein-zernike.html#density-functional-derivation">density-functional derivation of OZ</a>.</p>
+<h2 id="fluctuations-and-the-compressibility-sum-rule">Fluctuations and the compressibility sum rule</h2>
+<p>Integrating the pair density over both positions in the grand ensemble gives</p>
+<div class="math block">
+$$\frac{\langle N^2\rangle-\langle N\rangle^2}{\langle N\rangle}=1+\rho\int h(r)\,\dd\mathbf r .$$
+</div>
+<p>The left side equals <span class="math inline">$\rho k_BT\kappa_T$</span> by the thermodynamics of the grand ensemble. This is the <a href="thermodynamic-routes.html#compressibility-route">compressibility route</a>.</p>
+<h2 id="low-density-expansion">Low-density expansion</h2>
+<p>At low density only pairs matter and <span class="math inline">$g(r)=e^{-\beta u(r)}[1+O(\rho)]$</span>. The first correction comes from a third particle interacting with both:</p>
+<div class="math block">
+$$y(r_{12})=1+\rho\int f(r_{13})f(r_{23})\,\dd\mathbf r_3+O(\rho^2).$$
+</div>
+<p>The full expansion of <span class="math inline">$y$</span> in powers of <span class="math inline">$\rho$</span>, organized by graphs, is developed in the <a href="../oz/diagrams.html">diagrammatic foundations</a>. Note that <span class="math inline">$y$</span> is continuous even where <span class="math inline">$u$</span> is singular. For hard spheres <span class="math inline">$y(r)$</span> is smooth through <span class="math inline">$r=\sigma$</span> while <span class="math inline">$g$</span> jumps from <span class="math inline">$0$</span> to <span class="math inline">$g(\sigma^+)$</span>, and <span class="math inline">$c(r)=-y(r)$</span> inside the core in the PY approximation.</p>
+<h2 id="the-yvon-born-green-hierarchy">The Yvon-Born-Green hierarchy</h2>
+<p>Differentiating the definition of <span class="math inline">$\rho^{(2)}$</span> with respect to <span class="math inline">$\mathbf r_1$</span> gives an exact relation to <span class="math inline">$\rho^{(3)}$</span>, for pairwise additive potentials:</p>
+<div class="math block">
+$$-k_BT\,\nabla_1\rho^{(2)}(\mathbf r_1,\mathbf r_2)=\rho^{(2)}(\mathbf r_1,\mathbf r_2)\nabla_1u(r_{12})+\int\rho^{(3)}(\mathbf r_1,\mathbf r_2,\mathbf r_3)\nabla_1u(r_{13})\,\dd\mathbf r_3 .$$
+</div>
+<p>Equivalently, the mean force on particle 1 is <span class="math inline">$-\nabla_1w(r_{12})$</span>, the direct force plus the averaged force of all other particles. This is why <span class="math inline">$w$</span> is called the potential of mean force. Closing the hierarchy with Kirkwood's superposition <span class="math inline">$g^{(3)}\approx g(r_{12})g(r_{13})g(r_{23})$</span> gives the Born-Green-Yvon integral equation. That closure is less accurate than the OZ-based closures below and is not developed further here, but it is historically the first integral equation theory of liquids.</p>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../foundations/index.html">Previous · Foundations</a><a rel="next" href="../foundations/thermodynamic-routes.html">Next · Thermodynamic routes</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Leads to</h2><ul><li><a href="../foundations/thermodynamic-routes.html">Thermodynamic routes</a></li><li><a href="../foundations/structure-factor.html">Structure factor and transforms</a></li><li><a href="../oz/ornstein-zernike.html">The Ornstein-Zernike equation</a></li><li><a href="../oz/diagrams.html">Diagrammatic foundations</a></li><li><a href="../fmt/classical-dft.html">Classical density functional theory</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

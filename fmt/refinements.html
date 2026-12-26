@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refinements of FMT | Liquid State Theory</title>
+  <meta name="description" content="Dimensional crossover, the zero-dimensional cavity, Tarazona&#x27;s tensor term and the White Bear functionals.">
+  <meta name="theme-color" content="#8c0b42">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script defer src="../assets/js/math.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-chtml.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nmsu-band">
+      <div class="wrap unit">
+        <strong><a href="https://chme.nmsu.edu/">Chemical &amp; Materials Engineering</a></strong>
+        <a href="https://www.nmsu.edu/">New Mexico State University</a>
+      </div>
+    </div>
+    <div class="sitebar">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Liquid State Theory</a>
+        <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html">Home</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../foundations/index.html">Foundations</a></li><li><a href="../oz/index.html">Ornstein-Zernike</a></li><li><a href="../closures/index.html">Closures</a></li><li><a href="../hard-spheres/index.html">Hard spheres and Baxter</a></li><li><a href="../yukawa/index.html">Yukawa and ionic MSA</a></li><li><a href="../beyond/index.html">Perturbation theory</a></li><li><a href="../fmt/index.html" aria-current="page">Fundamental measure theory</a></li><li><a href="../references.html">References</a></li></ul></nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="pagehead">
+      <div class="wrap">
+        <div class="eyebrow">Fundamental measure theory</div>
+        <h1>Refinements of FMT</h1>
+        <p>Dimensional crossover, the zero-dimensional cavity, Tarazona&#x27;s tensor term and the White Bear functionals.</p>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="docs"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li class="h2"><a href="#dimensional-crossover">Dimensional crossover</a></li><li class="h2"><a href="#the-q_3-correction">The <span class="math inline">$q_3$</span> correction</a></li><li class="h2"><a href="#tarazona-s-tensor-term">Tarazona&#x27;s tensor term</a></li><li class="h2"><a href="#the-white-bear-functionals">The White Bear functionals</a></li><li class="h2"><a href="#which-version-to-use">Which version to use</a></li></ul></nav><article class="prose"><p>Rosenfeld's functional is excellent for fluids, but two of its limits expose problems. Fixing them gave the modern versions of FMT.</p>
+<h2 id="dimensional-crossover">Dimensional crossover</h2>
+<p>A functional for three-dimensional spheres can be tested by forcing the density into lower dimensions.</p>
+<ul>
+<li>
+<p><strong>One dimension.</strong> Confining the centres to a line, the Rosenfeld functional reduces to Percus's exact functional for hard rods (1976). This is a strong check, since it is an exact result that was not used in the construction.</p>
+</li>
+<li>
+<p><strong>Two dimensions.</strong> Confining the centres to a plane gives a reasonable but not exact hard-disk functional.</p>
+</li>
+<li>
+<p><strong>Zero dimensions.</strong> Consider a cavity so small that it can hold at most one sphere, with mean occupation <span class="math inline">$\bar\eta\le1$</span>. The exact excess free energy is</p>
+<div class="math block">
+$$\beta F^{\ex}_{0D}=(1-\bar\eta)\ln(1-\bar\eta)+\bar\eta .$$
+</div>
+<p>For density profiles concentrated at a point, the vector densities can grow as large as the scalar ones, and the Rosenfeld term <span class="math inline">$n_2^3-3n_2\,\mathbf n_{V2}^2$</span> becomes negative and large. The functional then fails to reproduce the 0D limit and gives a divergent, unphysical free energy for the strongly peaked densities of a crystal.</p>
+</li>
+</ul>
+<p>The 0D limit matters because a crystal is a lattice of nearly zero-dimensional cages. A functional that fails it cannot describe freezing.</p>
+<h2 id="the-q_3-correction">The <span class="math inline">$q_3$</span> correction</h2>
+<p>Rosenfeld, Schmidt, Löwen and Tarazona (1997) replaced the third term by</p>
+<div class="math block">
+$$\Phi_3=\frac{n_2^3\,(1-\xi^2)^3}{24\pi(1-n_3)^2},\qquad \xi=\frac{|\mathbf n_{V2}|}{n_2}.$$
+</div>
+<p>It agrees with Rosenfeld's term to second order in <span class="math inline">$\xi$</span>, so the bulk thermodynamics and the bulk DCF at that order are unchanged, and it vanishes when <span class="math inline">$\xi\to1$</span>, which is the 0D configuration. With it, FMT describes the hard-sphere fluid-solid transition.</p>
+<h2 id="tarazona-s-tensor-term">Tarazona's tensor term</h2>
+<p>Tarazona (2000) introduced a second-rank tensor weighted density,</p>
+<div class="math block">
+$$T_{ab}(\mathbf r)=\sum_i\int\rho_i(\mathbf r&#x27;)\,\frac{(r-r&#x27;)_a(r-r&#x27;)_b}{|\mathbf r-\mathbf r&#x27;|^2}\,\delta\big(R_i-|\mathbf r-\mathbf r&#x27;|\big)\,\dd\mathbf r&#x27;,$$
+</div>
+<p>and the third term</p>
+<div class="math block">
+$$\Phi_3=\frac{3}{16\pi(1-n_3)^2}\Big[\mathbf n_{V2}\cdot T\cdot\mathbf n_{V2}-n_2\,\mathbf n_{V2}\cdot\mathbf n_{V2}-\operatorname{Tr}T^3+n_2\operatorname{Tr}T^2\Big].$$
+</div>
+<p>In a uniform fluid <span class="math inline">$T=\frac{n_2}{3}I$</span>, so <span class="math inline">$\operatorname{Tr}T^2=n_2^2/3$</span>, <span class="math inline">$\operatorname{Tr}T^3=n_2^3/9$</span>, and the bracket is <span class="math inline">$\frac29n_2^3$</span>: the term reduces to Rosenfeld's <span class="math inline">$n_2^3/[24\pi(1-n_3)^2]$</span>. The tensor term recovers the exact 0D limit for spherical cavities and gives accurate crystal free energies.</p>
+<h2 id="the-white-bear-functionals">The White Bear functionals</h2>
+<p>The Rosenfeld bulk limit is the PY compressibility equation of state, which overestimates the pressure at high density. Roth, Evans, Lang and Kahl (2002), and independently Yu and Wu (2002), modified the third term so that the bulk limit is the BMCSL equation of state:</p>
+<div class="result">
+<p><strong>White Bear functional.</strong></p>
+<div class="math block">
+$$\Phi_{\rm WB}=-n_0\ln(1-n_3)+\frac{n_1n_2-\mathbf n_{V1}\cdot\mathbf n_{V2}}{1-n_3}
++\big(n_2^3-3n_2\,\mathbf n_{V2}\cdot\mathbf n_{V2}\big)\,\frac{n_3+(1-n_3)^2\ln(1-n_3)}{36\pi\,n_3^2(1-n_3)^2}.$$
+</div>
+<p>As <span class="math inline">$n_3\to0$</span> the last factor tends to <span class="math inline">$1/[24\pi(1-n_3)^2]$</span>, so the exact low-density limit is kept.</p>
+</div>
+<details>
+<summary>Check of the low-density limit</summary>
+<p>Expand <span class="math inline">$(1-n_3)^2\ln(1-n_3)=-n_3+\frac32n_3^2-\frac13n_3^3+O(n_3^4)$</span>. Then <span class="math inline">$n_3+(1-n_3)^2\ln(1-n_3)=\frac32n_3^2+O(n_3^3)$</span>, and the factor is <span class="math inline">$\frac{3/2}{36\pi}=\frac{1}{24\pi}$</span> at leading order.</p>
+</details>
+<p>The price is that the White Bear functional no longer satisfies the scaled-particle condition <span class="math inline">$\partial\Phi/\partial n_3=\beta P$</span> exactly, so the chemical potential of a large solute is slightly inconsistent with the pressure. Hansen-Goos and Roth (2006) restored that consistency in the <strong>White Bear Mark II</strong> functional by also modifying the coefficient of the <span class="math inline">$n_1n_2$</span> term. The q3 or tensor modifications can be applied to either White Bear version.</p>
+<h2 id="which-version-to-use">Which version to use</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Bulk equation of state</th>
+<th>0D limit</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rosenfeld (1989)</td>
+<td>PY compressibility</td>
+<td>fails</td>
+<td>fluids; analytic link to PY</td>
+</tr>
+<tr>
+<td>Rosenfeld q3 (1997)</td>
+<td>PY compressibility</td>
+<td>correct</td>
+<td>freezing</td>
+</tr>
+<tr>
+<td>Tarazona tensor (2000)</td>
+<td>PY compressibility</td>
+<td>correct</td>
+<td>crystals</td>
+</tr>
+<tr>
+<td>White Bear (2002)</td>
+<td>BMCSL</td>
+<td>fails unless tensor/q3 added</td>
+<td>fluids at walls and in pores</td>
+</tr>
+<tr>
+<td>White Bear II (2006)</td>
+<td>close to BMCSL, consistent</td>
+<td>as above</td>
+<td>accurate adsorption and solvation</td>
+</tr>
+</tbody>
+</table>
+<nav class="lecture-nav" aria-label="Reading order"><a rel="prev" href="../fmt/inhomogeneous-fluids.html">Previous · Fluids at walls and in pores</a><a rel="next" href="../fmt/beyond-hard-spheres.html">Next · FMT beyond hard spheres</a></nav></article></div><section class="resource-context connections" aria-label="Connections"><div><h2>Builds on</h2><ul><li><a href="../fmt/rosenfeld-functional.html">The Rosenfeld functional</a></li><li><a href="../fmt/inhomogeneous-fluids.html">Fluids at walls and in pores</a></li></ul></div><div><h2>Leads to</h2><ul><li><a href="../fmt/beyond-hard-spheres.html">FMT beyond hard spheres</a></li></ul></div></section>
+    </div>
+  </main>
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div><strong>Liquid State Theory</strong><br>Department of Chemical &amp; Materials Engineering<br>New Mexico State University · Las Cruces, NM</div>
+      <a href="https://github.com/Agall012/LiquidStateTheory">Source on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
